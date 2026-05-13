@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gladiators Gym - Strength Unleashed</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="database.js"></script>
+  <style>
+    :root {
+      --primary: #FF8C00;
+      --primary-light: #FFA333;
+      --primary-dark: #E67A00;
+      --dark-bg: #121212;
+      --card-bg: rgba(30, 30, 30, 0.85);
+      --text-light: #f5f5f5;
+      --text-muted: #b0b0b0;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-light);
+      font-family: "Montserrat", sans-serif;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://wallpapercave.com/wp/wp6700622.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    /* Header & Navigation */
+    header {
+      background-color: rgba(0, 0, 0, 0.7);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .nav-container {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      width: 100%;
+      align-items: center;
+    }
+    
+    .nav-left {
+      display: flex;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+      padding: 1rem 2rem 1rem 0;
+      margin: 0;
+      background-color: transparent;
+      padding-left: 0;
+    }
+    
+    .logo-icon {
+      display: inline-flex;
+      align-items: center;
+      color: var(--primary);
+      margin-right: 10px;
+      margin-left: 10px;
+      font-weight: bold;
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+    
+    .logo-bar {
+      display: inline-block;
+      width: 3px;
+      height: 22px;
+      background-color: var(--primary);
+      margin: 0 2px;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      padding: 1rem 0;
+      justify-content: center;
+    }
+    
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+      padding: 0.5rem 0;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    /* Add indicator underline for nav links */
+    .nav-links a::after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s;
+      margin-top: 3px;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .nav-links a:active {
+      transform: translateY(1px);
+      transition: transform 0.1s;
+    }
+    
+    .nav-right {
+      padding-right: 1rem;
+    }
+    
+    /* User Info Section */
+    .user-info-container {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+      margin: 0;
+      max-width: none;
+      position: static;
+      transform: none;
+      z-index: auto;
+      backdrop-filter: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      margin-right: 0;
+      margin-left: 2rem;
+    }
+    
+    .user-info-left {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .user-details {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: auto;
+      right: 0;
+      background-color: var(--card-bg);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 0.5rem;
+      min-width: 200px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .user-info-left:hover .user-details,
+    .user-avatar:focus + .user-details {
+      display: block;
+    }
+    
+    .user-details h3 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+      color: var(--text-light);
+    }
+    
+    .user-details p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    
+    .user-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    .user-actions button {
+      background: none;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .user-actions button:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    /* Main Content */
+    .main-content {
+      padding: 0;
+      max-width: 100%;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+    
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh;
+      padding: 0;
+      position: relative;
+      background-color: rgba(0, 0, 0, 0.2);
+      width: 100%;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: none;
+      opacity: 0.15;
+      z-index: -1;
+    }
+    
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      z-index: 1;
+      padding-top: 15vh;
+      backdrop-filter: blur(3px);
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      padding: 2rem;
+    }
+    
+    h1 {
+      font-size: 6rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 15px rgba(255, 140, 0, 0.7), 0 0 8px rgba(0, 0, 0, 0.7);
+      animation: glow 3s infinite;
+    }
+    
+    @keyframes glow {
+      0% {
+        text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+      }
+      50% {
+        text-shadow: 0 0 25px rgba(255, 140, 0, 0.8);
+      }
+      100% {
+        text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+      }
+    }
+    
+    .tagline {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      color: var(--text-light);
+      font-weight: 500;
+      text-shadow: 0 0 15px rgba(0, 0, 0, 1);
+    }
+    
+    .description {
+      max-width: 800px;
+      margin: 0 auto 3rem auto;
+      line-height: 1.8;
+      font-size: 1.2rem;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 1);
+    }
+    
+    /* Admin Panel */
+    .admin-panel {
+      background: rgba(18, 18, 18, 0.85);
+      border-radius: 16px;
+      padding: 3rem;
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      max-width: 1400px;
+      margin: 0 auto;
+      margin-bottom: 4rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+    
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    
+    .panel-header h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .admin-badge {
+      background-color: var(--primary);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+    }
+    
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .admin-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    
+    .admin-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      border-color: var(--primary);
+    }
+    
+    .admin-card i {
+      color: var(--primary);
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .admin-card h3 {
+      color: var(--text-light);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    
+    .admin-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+    
+    .card-button {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+      z-index: 1;
+    }
+    
+    .card-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5);
+    }
+    
+    /* Staff dashboard styling */
+    .highlight-card {
+      background: linear-gradient(145deg, rgba(255, 140, 0, 0.15), rgba(40, 40, 40, 0.9));
+      border: 1px solid var(--primary-dark);
+      box-shadow: 0 10px 30px rgba(255, 140, 0, 0.15);
+    }
+    
+    .highlight-card:hover {
+      box-shadow: 0 15px 40px rgba(255, 140, 0, 0.25);
+    }
+    
+    .stats-pill {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    /* Role-specific styling */
+    .staff-only {
+      background: linear-gradient(145deg, rgba(0, 150, 255, 0.1), rgba(40, 40, 40, 0.9));
+      border: 1px solid rgba(0, 150, 255, 0.3);
+    }
+    
+    .staff-only i {
+      color: #0096ff;
+    }
+    
+    .admin-role-badge {
+      background-color: var(--primary);
+    }
+    
+    .staff-role-badge {
+      background-color: #0096ff;
+    }
+    
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      color: var(--primary);
+      animation: bounce 2s infinite;
+      cursor: pointer;
+      z-index: 10;
+      background-color: rgba(0, 0, 0, 0.3);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 140, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .scroll-indicator:hover {
+      background-color: rgba(255, 140, 0, 0.2);
+      box-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
+    }
+    
+    .scroll-indicator:active {
+      transform: translateX(-50%) scale(0.9);
+      background-color: rgba(255, 140, 0, 0.3);
+      transition: all 0.1s ease;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) translateX(-50%);
+      }
+      40% {
+        transform: translateY(-20px) translateX(-50%);
+      }
+      60% {
+        transform: translateY(-10px) translateX(-50%);
+      }
+    }
+    
+    /* User Avatar Animation */
+    .user-avatar:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+    }
+    
+    .user-avatar:active {
+      transform: scale(0.9);
+      transition: all 0.1s ease;
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      margin-top: auto;
+      width: 100%;
+    }
+    
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+      h1 {
+        font-size: 4rem;
+      }
+      
+      .tagline {
+        font-size: 1.8rem;
+      }
+      
+      .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      
+      .user-info-container {
+        width: 90%;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 0 1rem;
+      }
+      
+      .nav-links {
+        gap: 1rem;
+      }
+      
+      h1 {
+        font-size: 3rem;
+      }
+      
+      .tagline {
+        font-size: 1.4rem;
+      }
+      
+      .description {
+        font-size: 1rem;
+      }
+      
+      .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+      }
+      
+      .admin-card {
+        padding: 1.5rem;
+      }
+      
+      .hero-content {
+        padding-top: 10vh;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .nav-links {
+        display: none;
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .tagline {
+        font-size: 1.2rem;
+      }
+      
+      .user-info {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .description {
+        font-size: 0.9rem;
+      }
+      
+      .hero-content {
+        padding-top: 5vh;
+      }
+    }
+    
+    /* Custom gada logo */
+    .custom-gada {
+      position: relative;
+      width: 40px;
+      height: 25px;
+      margin-right: 15px;
+      margin-left: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(180deg);
+    }
+    
+    .gada-handle {
+      position: absolute;
+      height: 6px;
+      width: 25px;
+      background-color: var(--primary);
+      border-radius: 3px;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    
+    .gada-head {
+      position: absolute;
+      right: 0;
+      width: 20px;
+      height: 20px;
+      background-color: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    
+    .gada-spikes {
+      position: absolute;
+      right: 0;
+      width: 20px;
+      height: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    
+    .gada-spike {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background-color: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 5px rgba(255, 140, 0, 0.3);
+    }
+    
+    .gada-spike:nth-child(1) {
+      top: -3px;
+      left: 7px;
+    }
+    
+    .gada-spike:nth-child(2) {
+      top: 17px;
+      left: 7px;
+    }
+    
+    .gada-spike:nth-child(3) {
+      top: 7px;
+      left: -3px;
+    }
+    
+    .gada-spike:nth-child(4) {
+      top: 7px;
+      left: 17px;
+    }
+    
+    .gada-decoration {
+      position: absolute;
+      width: 3px;
+      height: 10px;
+      background-color: var(--primary-dark);
+      right: 8px;
+      top: 5px;
+      border-radius: 2px;
+    }
+    
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    a:hover {
+      color: var(--primary-light);
+    }
+    
+    footer a {
+      color: var(--primary);
+      font-weight: 500;
+    }
+    
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="homepage.html" class="logo">
+          <div class="custom-gada">
+            <div class="gada-handle"></div>
+            <div class="gada-head"></div>
+            <div class="gada-decoration"></div>
+            <div class="gada-spikes">
+              <div class="gada-spike"></div>
+              <div class="gada-spike"></div>
+              <div class="gada-spike"></div>
+              <div class="gada-spike"></div>
+            </div>
+          </div>
+          GLADIATORS
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="homepage.html">Home</a>
+        <a href="schedules.html">Classes</a>
+        <a href="manageMembers.html">Membership</a>
+        <a href="staff.html" class="auth-required admin-only">Staff</a>
+        <a href="trainers.html" class="auth-required">Trainers</a>
+        <a href="equipment.html" class="auth-required">Equipment</a>
+        <a href="attendance.html" class="auth-required">Attendance</a>
+        <a href="database-manager.html" class="auth-required admin-only">Database</a>
+        <a href="loginPage.html" id="loginLink">Login</a>
+      </div>
+      <div class="nav-right">
+        <!-- User Info Section -->
+        <div class="user-info-container">
+          <div class="user-info">
+            <div class="user-info-left">
+              <div class="user-avatar" id="userAvatar" tabindex="0">G</div>
+              <div class="user-details">
+                <h3 id="userName">Guest User</h3>
+                <p id="userDetails">Please log in for full access</p>
+                <div class="user-actions">
+                  <button id="profileBtn">Profile</button>
+                  <button id="logoutBtn">Logout</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Gladiators Gym</h1>
+        <p class="tagline">Where Champions Are Forged</p>
+        <p class="description" id="welcomeMessage">
+          Welcome to Gladiators Gym management system. Please log in to access your dashboard.
+        </p>
+      </div>
+      <div class="scroll-indicator" id="scrollDown">
+        <i class="fas fa-arrow-down"></i>
+      </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+      <div class="panel-header">
+        <h2 id="dashboardTitle">Dashboard</h2>
+        <span class="admin-badge" id="roleBadge">ACCESS</span>
+      </div>
+      
+      <!-- Admin-only cards -->
+      <div class="card-grid" id="adminCards">
+        <div class="admin-card admin-only">
+          <i class="fas fa-users"></i>
+          <h3>Members</h3>
+          <p>Manage membership data, track renewals, and handle member information.</p>
+          <a href="manageMembers.html" class="card-button">Manage Members</a>
+        </div>
+        
+        <div class="admin-card admin-only">
+          <i class="fas fa-user-tie"></i>
+          <h3>Staff</h3>
+          <p>Manage employee information, schedules, and performance records.</p>
+          <a href="staff.html" class="card-button">Manage Staff</a>
+        </div>
+        
+        <div class="admin-card admin-only">
+          <i class="fas fa-dumbbell"></i>
+          <h3>Equipment</h3>
+          <p>Track equipment inventory, maintenance schedules, and new purchases.</p>
+          <a href="equipment.html" class="card-button">Manage Equipment</a>
+        </div>
+        
+        <div class="admin-card admin-only">
+          <i class="fas fa-user-graduate"></i>
+          <h3>Trainers</h3>
+          <p>Manage trainer profiles, specialties, and client assignments.</p>
+          <a href="trainers.html" class="card-button">Manage Trainers</a>
+        </div>
+        
+        <div class="admin-card">
+          <i class="fas fa-calendar-alt"></i>
+          <h3>Schedule</h3>
+          <p>Create and manage training schedules, classes, and special events.</p>
+          <a href="schedules.html" class="card-button">Training Schedule</a>
+        </div>
+        
+        <div class="admin-card">
+          <i class="fas fa-calendar-check"></i>
+          <h3>Attendance</h3>
+          <p>Track member check-ins, monitor class attendance, and view attendance reports.</p>
+          <a href="attendance.html" class="card-button">Track Attendance</a>
+        </div>
+        
+        <div class="admin-card admin-only">
+          <i class="fas fa-database"></i>
+          <h3>Database</h3>
+          <p>View and manage the gym database, reset data, and export information.</p>
+          <a href="database-manager.html" class="card-button">Manage Database</a>
+        </div>
+      </div>
+      
+      <!-- Staff-only dashboard view -->
+      <div class="card-grid" id="staffCards" style="display: none;">
+        <div class="admin-card highlight-card">
+          <i class="fas fa-calendar-check"></i>
+          <h3>Daily Check-ins</h3>
+          <p>Quick access to check in members at the gym today.</p>
+          <a href="attendance.html" class="card-button">Member Check-in</a>
+        </div>
+        
+        <div class="admin-card">
+          <i class="fas fa-calendar-alt"></i>
+          <h3>Class Schedules</h3>
+          <p>Create and manage classes, schedules, and training sessions.</p>
+          <a href="schedules.html" class="card-button">Manage Classes</a>
+        </div>
+        
+        <div class="admin-card">
+          <i class="fas fa-users"></i>
+          <h3>Member Directory</h3>
+          <p>Access member information and profiles.</p>
+          <a href="manageMembers.html" class="card-button">View Members</a>
+        </div>
+        
+        <div class="admin-card">
+          <i class="fas fa-user-graduate"></i>
+          <h3>Today's Trainers</h3>
+          <p>Trainers scheduled for today and their availability.</p>
+          <a href="trainers.html" class="card-button">View Trainers</a>
+        </div>
+        
+        <div class="admin-card">
+          <i class="fas fa-dumbbell"></i>
+          <h3>Equipment</h3>
+          <p>View and manage gym equipment inventory and maintenance.</p>
+          <a href="equipment.html" class="card-button">Manage Equipment</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 <a href="homepage.html">Gladiators Gym</a>. All Rights Reserved. | <a href="role-permissions.html">Role Permissions</a></p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check if user is logged in
+      const currentUser = localStorage.getItem('currentUser');
+      const authLinks = document.querySelectorAll('.auth-required');
+      const adminOnlyLinks = document.querySelectorAll('.admin-only');
+      
+      if (!currentUser) {
+        // Hide authenticated-only nav links if not logged in
+        authLinks.forEach(link => link.style.display = 'none');
+        adminOnlyLinks.forEach(link => link.style.display = 'none');
+        document.getElementById('loginLink').style.display = 'inline-block';
+      } else {
+        // Show authenticated-only nav links if logged in
+        authLinks.forEach(link => link.style.display = 'inline-block');
+        
+        // Check if user is admin
+        try {
+          const userData = JSON.parse(currentUser);
+          const isAdmin = userData.role === 'Administrator' || userData.role === 'Admin';
+          
+          // Hide admin-only links for non-admin users
+          if (!isAdmin) {
+            adminOnlyLinks.forEach(link => link.style.display = 'none');
+          }
+        } catch (e) {
+          console.error('Error parsing user data:', e);
+        }
+        
+        document.getElementById('loginLink').style.display = 'none';
+
+        // Setup logout functionality for the logout button in the user info section
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('currentUser');
+          localStorage.removeItem('userRole');
+          window.location.href = 'loginPage.html';
+        });
+      }
+      
+      // Try to get user data from localStorage
+      const userDataString = localStorage.getItem('currentUser');
+      
+      if (userDataString) {
+        try {
+          const userData = JSON.parse(userDataString);
+          
+          // Update the UI with user data
+          document.getElementById('userAvatar').textContent = userData.name ? userData.name.charAt(0).toUpperCase() : 'G';
+          document.getElementById('userName').textContent = userData.name || 'Guest User';
+          document.getElementById('userDetails').textContent = userData.role ? 
+            `${userData.role} • Last login: ${userData.lastLogin}` : 'Please log in for full access';
+            
+          // Update dashboard based on role
+          const isAdmin = userData.role === 'Administrator';
+          
+          // Update dashboard title and badge based on role
+          document.getElementById('dashboardTitle').textContent = isAdmin ? 'Admin Dashboard' : 'Staff Dashboard';
+          document.getElementById('roleBadge').textContent = isAdmin ? 'ADMIN ACCESS' : 'STAFF ACCESS';
+          document.getElementById('roleBadge').className = isAdmin ? 'admin-badge admin-role-badge' : 'admin-badge staff-role-badge';
+          
+          // Update welcome message based on role
+          if (isAdmin) {
+            document.getElementById('welcomeMessage').innerHTML = 
+              '<strong>Administrator Dashboard</strong>: Welcome to the complete management system for Gladiators Gym. ' + 
+              'As an administrator, you have full access to all system features including member management, ' + 
+              'staff administration, equipment tracking, financial records, and system configuration.';
+          } else {
+            document.getElementById('welcomeMessage').innerHTML = 
+              '<strong>Staff Dashboard</strong>: Welcome to the Gladiators Gym staff portal. ' + 
+              'You have access to daily operations including member check-ins, class schedules, ' + 
+              'and member information. Use the dashboard below to navigate to your available features.';
+          }
+          
+          // Show the appropriate dashboard
+          if (isAdmin) {
+            document.getElementById('adminCards').style.display = 'grid';
+            document.getElementById('staffCards').style.display = 'none';
+          } else {
+            document.getElementById('adminCards').style.display = 'none';
+            document.getElementById('staffCards').style.display = 'grid';
+          }
+          
+        } catch (e) {
+          console.error('Error parsing user data:', e);
+          showDefaultDashboard();
+        }
+      } else {
+        // No user data found, show default view
+        showDefaultDashboard();
+      }
+      
+      // Handle profile button
+      document.getElementById('profileBtn').addEventListener('click', function() {
+        // Get current user data
+        const userDataString = localStorage.getItem('currentUser');
+        
+        if (userDataString) {
+          // If user is logged in, redirect to profile page
+          window.location.href = 'profile.html';
+        } else {
+          // If not logged in, prompt to login
+          alert('Please log in to view your profile');
+          window.location.href = 'loginPage.html';
+        }
+      });
+      
+      // Handle logout button
+      document.getElementById('logoutBtn').addEventListener('click', function() {
+        // Clear user data
+        localStorage.removeItem('currentUser');
+        // Redirect to login page
+        window.location.href = 'loginPage.html';
+      });
+      
+      // Scroll down button
+      document.getElementById('scrollDown').addEventListener('click', function() {
+        document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+      });
+      
+      // Make cards clickable
+      makeCardsClickable();
+      
+      // Add statistics to cards if database is available
+      if (window.GymDB) {
+        updateAllCardStats();
+      }
+    });
+    
+    // Function to show default dashboard (not logged in)
+    function showDefaultDashboard() {
+      document.getElementById('dashboardTitle').textContent = 'Gym Management System';
+      document.getElementById('roleBadge').textContent = 'LOGIN REQUIRED';
+      document.getElementById('welcomeMessage').textContent = 
+        'Welcome to Gladiators Gym management system. Please log in to access your dashboard.';
+      
+      // Show admin cards as default but disable interactions
+      document.getElementById('adminCards').style.display = 'grid';
+      document.getElementById('staffCards').style.display = 'none';
+      
+      // Add login overlay to all cards
+      const cards = document.querySelectorAll('.admin-card');
+      cards.forEach(card => {
+        // Add semi-transparent overlay
+        card.style.opacity = '0.6';
+        card.style.pointerEvents = 'none';
+        
+        // Add login message
+        const loginMsg = document.createElement('div');
+        loginMsg.textContent = 'Login Required';
+        loginMsg.style.position = 'absolute';
+        loginMsg.style.top = '50%';
+        loginMsg.style.left = '50%';
+        loginMsg.style.transform = 'translate(-50%, -50%)';
+        loginMsg.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
+        loginMsg.style.padding = '8px 16px';
+        loginMsg.style.borderRadius = '4px';
+        loginMsg.style.fontWeight = 'bold';
+        loginMsg.style.zIndex = '10';
+        
+        card.appendChild(loginMsg);
+      });
+      
+      // Make login button prominent
+      const loginLink = document.createElement('a');
+      loginLink.href = 'loginPage.html';
+      loginLink.className = 'login-cta';
+      loginLink.textContent = 'Log In to Access Features';
+      loginLink.style.display = 'block';
+      loginLink.style.width = '300px';
+      loginLink.style.margin = '2rem auto 0';
+      loginLink.style.padding = '1rem';
+      loginLink.style.backgroundColor = 'var(--primary)';
+      loginLink.style.color = 'white';
+      loginLink.style.textAlign = 'center';
+      loginLink.style.borderRadius = '8px';
+      loginLink.style.fontWeight = 'bold';
+      loginLink.style.textDecoration = 'none';
+      loginLink.style.boxShadow = '0 4px 15px rgba(255, 140, 0, 0.4)';
+      
+      document.getElementById('adminPanel').appendChild(loginLink);
+    }
+    
+    // Make all admin cards clickable
+    function makeCardsClickable() {
+      const allCards = document.querySelectorAll('.admin-card');
+      allCards.forEach(card => {
+        const link = card.querySelector('a.card-button');
+        if (!link) return;
+        
+        const linkHref = link.getAttribute('href');
+        
+        // Make the entire card clickable
+        card.addEventListener('click', function(e) {
+          // Don't trigger if the actual button was clicked
+          if (e.target.tagName === 'A' || e.target.closest('a')) {
+            return;
+          }
+          
+          // Create ripple effect
+          const ripple = document.createElement('div');
+          ripple.className = 'card-ripple';
+          ripple.style.position = 'absolute';
+          ripple.style.top = `${e.offsetY}px`;
+          ripple.style.left = `${e.offsetX}px`;
+          ripple.style.width = '20px';
+          ripple.style.height = '20px';
+          ripple.style.background = 'rgba(255, 255, 255, 0.3)';
+          ripple.style.borderRadius = '50%';
+          ripple.style.transform = 'translate(-50%, -50%)';
+          ripple.style.animation = 'card-ripple 0.6s linear';
+          this.appendChild(ripple);
+          
+          // Remove ripple after animation
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+          
+          // Navigate after a short delay for the animation
+          setTimeout(() => {
+            window.location.href = linkHref;
+          }, 150);
+        });
+        
+        // Add click-related styling
+        card.style.cursor = 'pointer';
+      });
+    }
+    
+    // Update statistics on all cards
+    function updateAllCardStats() {
+      // Update admin cards
+      updateCardStats('Members', GymDB.getAll(GymDB.collections.members).length);
+      updateCardStats('Staff', GymDB.getAll(GymDB.collections.staff).length);
+      updateCardStats('Equipment', GymDB.getAll(GymDB.collections.equipment).length);
+      updateCardStats('Trainers', GymDB.getAll(GymDB.collections.trainers).length);
+      updateCardStats('Schedule', GymDB.getAll(GymDB.collections.schedules).length);
+      
+      // Update staff cards with today's stats
+      updateTodayStats();
+    }
+    
+    // Update today's statistics for staff dashboard
+    function updateTodayStats() {
+      const today = new Date().toISOString().split('T')[0];
+      
+      // Today's check-ins (if attendance collection exists)
+      if (GymDB.collections.attendance) {
+        const attendance = GymDB.getAll(GymDB.collections.attendance);
+        const todayCheckIns = attendance.filter(record => record.checkInTime.startsWith(today)).length;
+        addStatsPill('Daily Check-ins', `${todayCheckIns} today`);
+      }
+      
+      // Today's classes
+      if (GymDB.collections.schedules) {
+        const schedules = GymDB.getAll(GymDB.collections.schedules);
+        const todayClasses = schedules.filter(schedule => schedule.date === today).length;
+        addStatsPill('Today\'s Classes', `${todayClasses} classes`);
+      }
+      
+      // Update trainer card with count of trainers
+      if (GymDB.collections.trainers) {
+        const trainers = GymDB.getAll(GymDB.collections.trainers).length;
+        addStatsPill('Today\'s Trainers', `${trainers} trainers`);
+      }
+    }
+    
+    // Add a stats pill to a card
+    function addStatsPill(cardTitle, statText) {
+      const cards = document.querySelectorAll('#staffCards .admin-card');
+      for (const card of cards) {
+        const title = card.querySelector('h3').textContent;
+        if (title === cardTitle) {
+          const statsPill = document.createElement('div');
+          statsPill.className = 'stats-pill';
+          statsPill.textContent = statText;
+          card.appendChild(statsPill);
+          break;
+        }
+      }
+    }
+    
+    function updateCardStats(cardTitle, count) {
+      // Find the card with this title
+      const allCards = document.querySelectorAll('.admin-card');
+      for (const card of allCards) {
+        const title = card.querySelector('h3').textContent;
+        if (title === cardTitle) {
+          // Add stats to the card
+          const p = card.querySelector('p');
+          p.innerHTML = p.innerHTML + `<br><strong>${count}</strong> records in database`;
+          break;
+        }
+      }
+    }
+    
+    // Define card-ripple animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes card-ripple {
+        0% {
+          width: 0;
+          height: 0;
+          opacity: 0.5;
+        }
+        100% {
+          width: 500px;
+          height: 500px;
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Format currency in INR
+    function formatCurrencyINR(amount) {
+      return '₹ ' + parseFloat(amount).toLocaleString('en-IN');
+    }
+
+    // Function to update dashboard stats
+    function updateDashboardStats() {
+      // Get data from database
+      const members = GymDB.getAll(GymDB.collections.members);
+      const trainers = GymDB.getAll(GymDB.collections.trainers);
+      const equipment = GymDB.getAll(GymDB.collections.equipment);
+      const schedules = GymDB.getAll(GymDB.collections.schedules);
+      const staff = GymDB.getAll(GymDB.collections.staff);
+      
+      // Update member stats
+      document.getElementById('totalMembers').textContent = members.length;
+      
+      // Calculate active members
+      const activeMembers = members.filter(member => member.status !== 'Inactive').length;
+      document.getElementById('activeMembers').textContent = activeMembers;
+      
+      // Calculate total monthly membership revenue
+      const membershipRevenue = members.reduce((total, member) => {
+        return total + (member.fees || 0);
+      }, 0);
+      document.getElementById('membershipRevenue').textContent = formatCurrencyINR(membershipRevenue);
+      
+      // Update equipment stats
+      document.getElementById('totalEquipment').textContent = equipment.length;
+      
+      // Calculate total equipment value
+      const equipmentValue = equipment.reduce((total, item) => {
+        return total + (item.price * item.quantity || 0);
+      }, 0);
+      document.getElementById('equipmentValue').textContent = formatCurrencyINR(equipmentValue);
+      
+      // Update staff stats
+      document.getElementById('totalStaff').textContent = staff.length;
+      
+      // Calculate total staff salary
+      const staffSalary = staff.reduce((total, staff) => {
+        return total + (staff.salary || 0);
+      }, 0);
+      document.getElementById('staffSalary').textContent = formatCurrencyINR(staffSalary);
+      
+      // Update trainer stats
+      document.getElementById('totalTrainers').textContent = trainers.length;
+      
+      // Calculate trainer salary budget
+      const trainerSalary = trainers.reduce((total, trainer) => {
+        return total + (trainer.salary || 0);
+      }, 0);
+      document.getElementById('trainerSalary').textContent = formatCurrencyINR(trainerSalary);
+      
+      // Update class stats
+      document.getElementById('totalClasses').textContent = schedules.length;
+      
+      // Calculate upcoming classes (today or later)
+      const today = new Date().toISOString().split('T')[0];
+      const upcomingClasses = schedules.filter(schedule => schedule.date >= today).length;
+      document.getElementById('upcomingClasses').textContent = upcomingClasses;
+      
+      // Calculate class revenue potential (total capacity * fee)
+      const classRevenue = schedules.reduce((total, schedule) => {
+        return total + ((schedule.capacity || 0) * (schedule.fee || 0));
+      }, 0);
+      document.getElementById('classRevenue').textContent = formatCurrencyINR(classRevenue);
+      
+      // Calculate total monthly revenue (membership + class)
+      const totalRevenue = membershipRevenue + classRevenue;
+      document.getElementById('totalRevenue').textContent = formatCurrencyINR(totalRevenue);
+      
+      // Calculate total expenses (staff salary + trainer salary)
+      const totalExpenses = staffSalary + trainerSalary;
+      document.getElementById('totalExpenses').textContent = formatCurrencyINR(totalExpenses);
+      
+      // Calculate profit
+      const profit = totalRevenue - totalExpenses;
+      document.getElementById('profit').textContent = formatCurrencyINR(profit);
+      
+      // Set profit color based on value
+      const profitElement = document.getElementById('profit');
+      if (profit > 0) {
+        profitElement.style.color = '#4caf50';
+      } else if (profit < 0) {
+        profitElement.style.color = '#f44336';
+      } else {
+        profitElement.style.color = '#ff9800';
+      }
+    }
+  </script>
+</body>
+</html>

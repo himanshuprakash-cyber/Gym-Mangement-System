@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gladiators Gym - Database Manager</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <script src="database.js"></script>
+    <style>
+      /* Dark Theme Styling - matching the homepage */
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      /* Navigation bar styles */
+      header {
+        background-color: rgba(18, 18, 18, 0.9);
+        padding: 15px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: #FF8C00;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-decoration: none;
+      }
+
+      .logo i {
+        font-size: 1.8rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+      }
+
+      .nav-links a {
+        color: #e0e0e0;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+        position: relative;
+        padding: 5px 0;
+      }
+
+      .nav-links a:hover {
+        color: #FF8C00;
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #FF8C00;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Main content container */
+      .main-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        text-align: center;
+        color: #FF8C00;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+        margin-bottom: 1.5rem;
+      }
+
+      .card {
+        width: 100%;
+        padding: 2rem;
+        border-radius: 10px;
+        background-color: rgba(40, 40, 40, 0.7);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(8px);
+        margin-bottom: 2rem;
+      }
+
+      .card h2 {
+        color: #FF8C00;
+        margin-top: 0;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+      }
+
+      .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 1.5rem;
+      }
+
+      .stat-card {
+        background-color: rgba(30, 30, 30, 0.8);
+        padding: 15px;
+        border-radius: 5px;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      .stat-card h3 {
+        color: #FF8C00;
+        margin: 0 0 10px 0;
+        font-size: 1.2rem;
+      }
+
+      .stat-card .count {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      .button-container {
+        display: flex;
+        gap: 10px;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      button {
+        padding: 12px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #FF8C00, #E67A00);
+        box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+      }
+
+      .btn-secondary {
+        background: linear-gradient(135deg, #444, #333);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, #f44336, #d32f2f);
+        box-shadow: 0 4px 15px rgba(244, 67, 54, 0.4);
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+      }
+
+      .btn-primary:hover {
+        box-shadow: 0 8px 20px rgba(255, 140, 0, 0.6);
+        background: linear-gradient(135deg, #FFA333, #FF8C00);
+      }
+
+      .btn-secondary:hover {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      }
+
+      .btn-danger:hover {
+        box-shadow: 0 8px 20px rgba(244, 67, 54, 0.6);
+        background: linear-gradient(135deg, #f55a4e, #e33630);
+      }
+
+      .data-viewer {
+        margin-top: 1.5rem;
+      }
+
+      .collection-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 1rem;
+      }
+
+      .tab {
+        padding: 8px 16px;
+        background-color: rgba(30, 30, 30, 0.8);
+        color: #e0e0e0;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .tab.active {
+        background-color: #FF8C00;
+        color: white;
+      }
+
+      .table-container {
+        width: 100%;
+        overflow-x: auto;
+        background-color: rgba(30, 30, 30, 0.8);
+        border-radius: 5px;
+        padding: 15px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+      }
+
+      th, td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #444;
+      }
+
+      th {
+        color: #FF8C00;
+        font-weight: 600;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .export-container {
+        margin-top: 1.5rem;
+      }
+
+      textarea {
+        width: 100%;
+        height: 150px;
+        background-color: rgba(30, 30, 30, 0.8);
+        border: 1px solid #444;
+        border-radius: 5px;
+        color: #e0e0e0;
+        font-family: monospace;
+        padding: 10px;
+        margin-top: 10px;
+        resize: vertical;
+      }
+
+      .notification {
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 1.5rem;
+        display: none;
+      }
+
+      .success {
+        background-color: rgba(76, 175, 80, 0.2);
+        border-left: 4px solid #4CAF50;
+        color: #a5d6a7;
+      }
+
+      .error {
+        background-color: rgba(244, 67, 54, 0.2);
+        border-left: 4px solid #f44336;
+        color: #ef9a9a;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="homepage.html" class="logo">
+          <i class="fas fa-dumbbell"></i> Gladiators
+        </a>
+        <div class="nav-links">
+          <a href="homepage.html">Home</a>
+          <a href="schedules.html">Classes</a>
+          <a href="manageMembers.html">Membership</a>
+          <a href="staff.html" class="auth-required admin-only">Staff</a>
+          <a href="trainers.html" class="auth-required">Trainers</a>
+          <a href="equipment.html" class="auth-required">Equipment</a>
+          <a href="attendance.html" class="auth-required">Attendance</a>
+          <a href="database-manager.html" class="auth-required admin-only">Database</a>
+          <a href="loginPage.html" id="loginLink">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <h1>Database Manager</h1>
+
+      <div id="notification" class="notification"></div>
+
+      <div class="card">
+        <h2>Database Statistics</h2>
+        <div class="stats-container" id="stats-container">
+          <!-- Stats will be dynamically inserted here -->
+        </div>
+        <div class="button-container">
+          <button class="btn-primary" id="refreshBtn">Refresh Statistics</button>
+          <button class="btn-primary" id="exportBtn">Export Database</button>
+          <button class="btn-danger" id="resetBtn">Reset Database</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Data Viewer</h2>
+        <div class="collection-tabs" id="collection-tabs">
+          <!-- Tabs will be dynamically inserted here -->
+        </div>
+        <div class="table-container" id="table-container">
+          <!-- Table will be dynamically inserted here -->
+        </div>
+      </div>
+
+      <div class="card export-container">
+        <h2>Database Export</h2>
+        <textarea id="exportArea" readonly></textarea>
+        <div class="button-container">
+          <button class="btn-primary" id="copyBtn">Copy to Clipboard</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Check if database is initialized
+        if (!window.GymDB) {
+          showNotification('Database not initialized. Please check if database.js is loaded correctly.', 'error');
+          return;
+        }
+
+        // Selected collection
+        let selectedCollection = GymDB.collections.members;
+
+        // Elements
+        const statsContainer = document.getElementById('stats-container');
+        const collectionTabs = document.getElementById('collection-tabs');
+        const tableContainer = document.getElementById('table-container');
+        const exportArea = document.getElementById('exportArea');
+        const notification = document.getElementById('notification');
+        
+        // Buttons
+        const refreshBtn = document.getElementById('refreshBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        
+        // Initialize UI
+        updateStats();
+        createCollectionTabs();
+        displayItems(selectedCollection);
+        
+        // Add event listeners
+        refreshBtn.addEventListener('click', updateStats);
+        exportBtn.addEventListener('click', exportDatabase);
+        resetBtn.addEventListener('click', resetDatabase);
+        copyBtn.addEventListener('click', copyToClipboard);
+        
+        // Functions
+        function updateStats() {
+          // Clear existing stats
+          statsContainer.innerHTML = '';
+          
+          // Create stat cards for each collection
+          for (const collection in GymDB.collections) {
+            const count = GymDB.getAll(GymDB.collections[collection]).length;
+            
+            const statCard = document.createElement('div');
+            statCard.className = 'stat-card';
+            
+            const title = document.createElement('h3');
+            title.textContent = capitalizeFirstLetter(collection);
+            
+            const countElement = document.createElement('div');
+            countElement.className = 'count';
+            countElement.textContent = count;
+            
+            statCard.appendChild(title);
+            statCard.appendChild(countElement);
+            statsContainer.appendChild(statCard);
+          }
+        }
+        
+        function createCollectionTabs() {
+          // Create tabs for each collection
+          for (const collection in GymDB.collections) {
+            const tab = document.createElement('button');
+            tab.className = 'tab';
+            tab.textContent = capitalizeFirstLetter(collection);
+            tab.dataset.collection = collection;
+            
+            // Set active tab
+            if (GymDB.collections[collection] === selectedCollection) {
+              tab.classList.add('active');
+            }
+            
+            tab.addEventListener('click', function() {
+              // Remove active class from all tabs
+              document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+              
+              // Add active class to clicked tab
+              this.classList.add('active');
+              
+              // Update selected collection
+              selectedCollection = GymDB.collections[this.dataset.collection];
+              
+              // Display items for selected collection
+              displayItems(selectedCollection);
+            });
+            
+            collectionTabs.appendChild(tab);
+          }
+        }
+        
+        function displayItems(collection) {
+          // Clear table container
+          tableContainer.innerHTML = '';
+          
+          // Get items for selected collection
+          const items = GymDB.getAll(collection);
+          
+          if (items.length === 0) {
+            // Display message if no items
+            const message = document.createElement('p');
+            message.textContent = 'No items in this collection.';
+            message.style.textAlign = 'center';
+            message.style.padding = '20px';
+            message.style.color = '#b0b0b0';
+            
+            tableContainer.appendChild(message);
+            return;
+          }
+          
+          // Create table
+          const table = document.createElement('table');
+          
+          // Create header
+          const thead = document.createElement('thead');
+          const headerRow = document.createElement('tr');
+          
+          // Get column names from first item
+          const columns = Object.keys(items[0]).filter(key => 
+            // Filter out some complex fields
+            !['id', 'clients', 'schedule', 'attendees'].includes(key)
+          );
+          
+          columns.forEach(column => {
+            const th = document.createElement('th');
+            th.textContent = column;
+            headerRow.appendChild(th);
+          });
+          
+          thead.appendChild(headerRow);
+          table.appendChild(thead);
+          
+          // Create body
+          const tbody = document.createElement('tbody');
+          
+          items.forEach(item => {
+            const row = document.createElement('tr');
+            
+            columns.forEach(column => {
+              const td = document.createElement('td');
+              
+              // Format based on type
+              if (item[column] === null) {
+                td.textContent = '-';
+              } else if (typeof item[column] === 'object') {
+                td.textContent = 'Object';
+              } else if (column.toLowerCase().includes('date') && item[column]) {
+                // Format date
+                const date = new Date(item[column]);
+                td.textContent = date.toLocaleString();
+              } else {
+                td.textContent = item[column];
+              }
+              
+              row.appendChild(td);
+            });
+            
+            tbody.appendChild(row);
+          });
+          
+          table.appendChild(tbody);
+          tableContainer.appendChild(table);
+        }
+        
+        function exportDatabase() {
+          // Export database to JSON
+          const data = GymDB.exportData();
+          
+          // Display in textarea
+          exportArea.value = JSON.stringify(data, null, 2);
+          
+          // Show notification
+          showNotification('Database exported successfully.', 'success');
+          
+          // Scroll to export area
+          exportArea.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function resetDatabase() {
+          // Confirm reset
+          if (confirm('Are you sure you want to reset the database? This will delete all current data and reinitialize with sample data.')) {
+            // Reset database
+            GymDB.initialize(true);
+            
+            // Update UI
+            updateStats();
+            displayItems(selectedCollection);
+            
+            // Show notification
+            showNotification('Database reset successfully.', 'success');
+          }
+        }
+        
+        function copyToClipboard() {
+          // Select text
+          exportArea.select();
+          
+          // Copy text
+          document.execCommand('copy');
+          
+          // Show notification
+          showNotification('Copied to clipboard.', 'success');
+        }
+        
+        function showNotification(message, type) {
+          // Set notification message and type
+          notification.textContent = message;
+          notification.className = `notification ${type}`;
+          
+          // Show notification
+          notification.style.display = 'block';
+          
+          // Hide notification after 3 seconds
+          setTimeout(function() {
+            notification.style.display = 'none';
+          }, 3000);
+        }
+        
+        function capitalizeFirstLetter(string) {
+          return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+      });
+    </script>
+  </body>
+</html> 

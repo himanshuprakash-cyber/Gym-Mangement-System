@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Role Permissions - Gladiators Gym</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="database.js"></script>
+  <style>
+    /* Dark Theme Styling - matching the homepage */
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Navigation bar styles */
+    header {
+      background-color: rgba(18, 18, 18, 0.9);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #FF8C00;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .logo i {
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a:hover {
+      color: #FF8C00;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #FF8C00;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Main content container */
+    .main-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      color: #FF8C00;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+      margin-bottom: 1.5rem;
+    }
+
+    .role-card {
+      width: 100%;
+      padding: 2rem;
+      border-radius: 10px;
+      background-color: rgba(40, 40, 40, 0.7);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      margin-bottom: 2rem;
+    }
+
+    .role-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .role-header i {
+      font-size: 2.5rem;
+      color: #FF8C00;
+    }
+
+    .role-header h2 {
+      color: #FF8C00;
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .role-badge {
+      background-color: rgba(255, 140, 0, 0.2);
+      color: #FF8C00;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .role-description {
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .permissions-list {
+      margin-bottom: 20px;
+    }
+
+    .permissions-title {
+      color: #FF8C00;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .permissions-list ul {
+      list-style-type: none;
+      padding-left: 10px;
+    }
+
+    .permissions-list li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .permissions-list i {
+      color: #FF8C00;
+      margin-right: 10px;
+      font-size: 1.1rem;
+      margin-top: 2px;
+    }
+
+    .limitations-list {
+      margin-top: 20px;
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 5px;
+      border-left: 3px solid #FF8C00;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: rgba(30, 30, 30, 0.8);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .comparison-table th, .comparison-table td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #444;
+    }
+
+    .comparison-table th {
+      background-color: rgba(255, 140, 0, 0.2);
+      color: #FF8C00;
+      font-weight: 600;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comparison-table i.fa-check {
+      color: #4CAF50;
+    }
+
+    .comparison-table i.fa-xmark {
+      color: #F44336;
+    }
+
+    .comparison-table .limited {
+      color: #FFC107;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .role-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      
+      .comparison-table {
+        font-size: 0.9rem;
+      }
+      
+      .comparison-table th, .comparison-table td {
+        padding: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="homepage.html" class="logo">
+        <i class="fas fa-dumbbell"></i> Gladiators
+      </a>
+      <div class="nav-links">
+        <a href="homepage.html">Home</a>
+        <a href="schedules.html">Classes</a>
+        <a href="manageMembers.html">Membership</a>
+        <a href="staff.html">Staff</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="equipment.html">Equipment</a>
+        <a href="database-manager.html">Database</a>
+        <a href="loginPage.html">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <h1>Role Permissions</h1>
+    
+    <div class="role-card">
+      <div class="role-header">
+        <i class="fas fa-crown"></i>
+        <h2>Admin</h2>
+        <span class="role-badge">Administrator</span>
+      </div>
+      
+      <p class="role-description">The Boss of the System – Full Control</p>
+      
+      <div class="permissions-list">
+        <h3 class="permissions-title">Permissions & Access:</h3>
+        <ul>
+          <li><i class="fas fa-check"></i> Can add/edit/delete staff, trainers, and members.</li>
+          <li><i class="fas fa-check"></i> Manages subscriptions, pricing plans, and promotions.</li>
+          <li><i class="fas fa-check"></i> Views and manages all reports (revenue, attendance, activity).</li>
+          <li><i class="fas fa-check"></i> Has access to system settings and configurations.</li>
+          <li><i class="fas fa-check"></i> Can assign roles/permissions to other users.</li>
+          <li><i class="fas fa-check"></i> Manages gym branches (if multi-branch setup exists).</li>
+          <li><i class="fas fa-check"></i> Has access to backups, export data, and audit logs.</li>
+          <li><i class="fas fa-check"></i> May manage payment gateways or API keys.</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="role-card">
+      <div class="role-header">
+        <i class="fas fa-user-tie"></i>
+        <h2>Staff</h2>
+        <span class="role-badge">Frontdesk / Trainer / Accountant / etc.</span>
+      </div>
+      
+      <p class="role-description">Operational Role – Limited Access</p>
+      
+      <div class="permissions-list">
+        <h3 class="permissions-title">Permissions & Access:</h3>
+        <ul>
+          <li><i class="fas fa-check"></i> Can check in/out members (e.g., via barcode/QR).</li>
+          <li><i class="fas fa-check"></i> Can view and manage member profiles and attendance.</li>
+          <li><i class="fas fa-check"></i> Can register new members.</li>
+          <li><i class="fas fa-check"></i> Can track payments, issue receipts (limited access).</li>
+          <li><i class="fas fa-check"></i> May assign workout plans or diet (for trainer roles).</li>
+          <li><i class="fas fa-check"></i> May create and manage class schedules or personal training sessions.</li>
+        </ul>
+      </div>
+      
+      <div class="limitations-list">
+        <h3 class="permissions-title">Limitations:</h3>
+        <ul>
+          <li><i class="fas fa-xmark"></i> Cannot access system settings or modify user roles.</li>
+          <li><i class="fas fa-xmark"></i> Cannot delete other staff or admins.</li>
+          <li><i class="fas fa-xmark"></i> Cannot access sensitive reports (e.g., revenue/profit).</li>
+          <li><i class="fas fa-xmark"></i> May only access assigned gym branch (in multi-branch setups).</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="role-card">
+      <h2 style="color: #FF8C00; margin-bottom: 20px;">Permission Comparison</h2>
+      
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature/Action</th>
+            <th>Admin</th>
+            <th>Staff</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Add/edit/delete users</td>
+            <td><i class="fas fa-check"></i></td>
+            <td><i class="fas fa-xmark"></i></td>
+          </tr>
+          <tr>
+            <td>Manage payments</td>
+            <td><i class="fas fa-check"></i></td>
+            <td><i class="fas fa-check"></i> <span class="limited">(limited)</span></td>
+          </tr>
+          <tr>
+            <td>Assign roles</td>
+            <td><i class="fas fa-check"></i></td>
+            <td><i class="fas fa-xmark"></i></td>
+          </tr>
+          <tr>
+            <td>Access system settings</td>
+            <td><i class="fas fa-check"></i></td>
+            <td><i class="fas fa-xmark"></i></td>
+          </tr>
+          <tr>
+            <td>View revenue reports</td>
+            <td><i class="fas fa-check"></i></td>
+            <td><i class="fas fa-xmark"></i></td>
+          </tr>
+          <tr>
+            <td>Schedule classes</td>
+            <td><i class="fas fa-check"></i></td>
+            <td><i class="fas fa-check"></i> <span title="Can create and manage regular class schedules">Full access</span></td>
+          </tr>
+          <tr>
+            <td>Track attendance</td>
+            <td><i class="fas fa-check"></i> <span title="Full access - Can view all attendance records, generate reports, and modify attendance data">Full access</span></td>
+            <td><i class="fas fa-check"></i> <span title="Can check members in/out and view daily attendance logs">Day-to-day operations</span></td>
+          </tr>
+          <tr>
+            <td>Manage equipment</td>
+            <td><i class="fas fa-check"></i></td>
+            <td><i class="fas fa-check"></i> <span class="limited">(limited)</span></td>
+          </tr>
+          <tr>
+            <td>Export database</td>
+            <td><i class="fas fa-check"></i></td>
+            <td><i class="fas fa-xmark"></i></td>
+          </tr>
+          <tr>
+            <td>Reset database</td>
+            <td><i class="fas fa-check"></i></td>
+            <td><i class="fas fa-xmark"></i></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="text-align: center; padding: 20px 0; color: #b0b0b0;">
+    <p>&copy; 2025 <a href="homepage.html" style="color: #FF8C00; text-decoration: none;">Gladiators Gym</a>. All Rights Reserved.</p>
+  </footer>
+</body>
+</html> 

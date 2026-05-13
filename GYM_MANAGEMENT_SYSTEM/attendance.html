@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance Tracking - Gladiators Gym</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <script src="database.js"></script>
+    <style>
+      /* Dark Theme Styling - matching the homepage */
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Navigation bar styles - standardized */
+      header {
+        background-color: rgba(18, 18, 18, 0.95);
+        padding: 15px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      .nav-container {
+        width: 95%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: #FF8C00;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-decoration: none;
+      }
+
+      .logo i {
+        font-size: 1.8rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        color: #e0e0e0;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+        position: relative;
+        padding: 5px 0;
+      }
+
+      .nav-links a:hover {
+        color: #FF8C00;
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #FF8C00;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Main content container - using wide layout */
+      .main-content {
+        width: 95%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 2rem;
+        flex: 1;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        text-align: center;
+        color: #FF8C00;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+        margin-bottom: 1.5rem;
+      }
+
+      .attendance-container {
+        display: grid;
+        grid-template-columns: 1fr 3fr;
+        gap: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .attendance-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .check-in-form {
+        background-color: rgba(40, 40, 40, 0.7);
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .attendance-log {
+        background-color: rgba(40, 40, 40, 0.7);
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+
+      h2 {
+        color: #FF8C00;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #FF8C00;
+      }
+
+      input, select {
+        width: 100%;
+        padding: 12px;
+        background-color: rgba(30, 30, 30, 0.8);
+        border: 1px solid #444;
+        border-radius: 5px;
+        color: #fff;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1rem;
+        box-sizing: border-box;
+      }
+
+      input:focus, select:focus {
+        outline: none;
+        border-color: #FF8C00;
+        box-shadow: 0 0 8px rgba(255, 140, 0, 0.5);
+      }
+
+      button {
+        padding: 12px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: block;
+        margin: 1rem 0;
+        width: 100%;
+        background: linear-gradient(135deg, #FF8C00, #E67A00);
+        box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 140, 0, 0.6);
+        background: linear-gradient(135deg, #FFA333, #FF8C00);
+      }
+
+      .attendance-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      .attendance-table th, .attendance-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #444;
+      }
+
+      .attendance-table th {
+        background-color: rgba(255, 140, 0, 0.2);
+        color: #FF8C00;
+        position: sticky;
+        top: 0;
+      }
+
+      /* Footer styles */
+      footer {
+        text-align: center;
+        padding: 1.5rem 0;
+        background-color: rgba(18, 18, 18, 0.95);
+        width: 100%;
+        margin-top: auto;
+      }
+
+      footer p {
+        color: #888;
+        font-size: 0.9rem;
+      }
+
+      footer a {
+        color: #FF8C00;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="homepage.html" class="logo">
+          <i class="fas fa-dumbbell"></i> Gladiators
+        </a>
+        <div class="nav-links">
+          <a href="homepage.html">Home</a>
+          <a href="schedules.html">Classes</a>
+          <a href="manageMembers.html">Membership</a>
+          <a href="staff.html" class="auth-required admin-only">Staff</a>
+          <a href="trainers.html" class="auth-required">Trainers</a>
+          <a href="equipment.html" class="auth-required">Equipment</a>
+          <a href="attendance.html" class="auth-required">Attendance</a>
+          <a href="database-manager.html" class="auth-required admin-only">Database</a>
+          <a href="loginPage.html" id="loginLink">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <h1>Attendance Tracking</h1>
+
+      <div class="attendance-container">
+        <div class="check-in-form">
+          <h2>Member Check-In</h2>
+          <form id="attendanceForm">
+            <div class="form-group">
+              <label for="memberName">Member Name / ID</label>
+              <select id="memberName" required>
+                <option value="">Select Member</option>
+                <!-- Populated dynamically with JavaScript -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="checkInDate">Date</label>
+              <input type="date" id="checkInDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="checkInTime">Time</label>
+              <input type="time" id="checkInTime" required />
+            </div>
+
+            <div class="form-group">
+              <label for="purpose">Purpose</label>
+              <select id="purpose" required>
+                <option value="">Select Purpose</option>
+                <option value="General Workout">General Workout</option>
+                <option value="Class">Class Attendance</option>
+                <option value="Personal Training">Personal Training</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <button type="submit" id="checkInBtn">Check In</button>
+          </form>
+        </div>
+
+        <div class="attendance-log">
+          <h2>Attendance Records</h2>
+          <div class="attendance-stats">
+            <p>Today's Check-ins: <span id="todayCount">0</span></p>
+            <p>Total Records: <span id="totalCount">0</span></p>
+          </div>
+          
+          <table class="attendance-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceRecords">
+              <!-- Populated dynamically with JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 <a href="homepage.html">Gladiators Gym</a>. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Check if GymDB is initialized
+        if (!window.GymDB) {
+          console.error('Database not initialized');
+          return;
+        }
+        
+        // Elements
+        const memberSelect = document.getElementById('memberName');
+        const checkInDateInput = document.getElementById('checkInDate');
+        const checkInTimeInput = document.getElementById('checkInTime');
+        const purposeSelect = document.getElementById('purpose');
+        const attendanceForm = document.getElementById('attendanceForm');
+        const attendanceRecordsBody = document.getElementById('attendanceRecords');
+        const todayCountElement = document.getElementById('todayCount');
+        const totalCountElement = document.getElementById('totalCount');
+        
+        // Set default date and time
+        const now = new Date();
+        const dateString = now.toISOString().split('T')[0];
+        checkInDateInput.value = dateString;
+        
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        checkInTimeInput.value = `${hours}:${minutes}`;
+        
+        // Load members into select dropdown
+        function loadMembers() {
+          const members = GymDB.getAll(GymDB.collections.members);
+          
+          // Clear existing options except the first one
+          while (memberSelect.options.length > 1) {
+            memberSelect.remove(1);
+          }
+          
+          // Add members to select
+          members.forEach(member => {
+            const option = document.createElement('option');
+            option.value = member.id;
+            option.textContent = member.fullName;
+            memberSelect.appendChild(option);
+          });
+        }
+        
+        // Load attendance records
+        function loadAttendanceRecords() {
+          // Get attendance records from database
+          const records = GymDB.getAll('gym_attendance') || [];
+          
+          // Sort by date and time (most recent first)
+          records.sort((a, b) => {
+            const dateA = new Date(`${a.date} ${a.time}`);
+            const dateB = new Date(`${b.date} ${b.time}`);
+            return dateB - dateA;
+          });
+          
+          // Clear existing records
+          attendanceRecordsBody.innerHTML = '';
+          
+          // Count today's check-ins
+          const today = new Date().toISOString().split('T')[0];
+          let todayCount = 0;
+          
+          // Add records to table
+          records.forEach(record => {
+            const row = document.createElement('tr');
+            
+            // Count today's records
+            if (record.date === today) {
+              todayCount++;
+            }
+            
+            // Create cells
+            const memberCell = document.createElement('td');
+            memberCell.textContent = record.memberName;
+            
+            const dateCell = document.createElement('td');
+            dateCell.textContent = formatDate(record.date);
+            
+            const timeCell = document.createElement('td');
+            timeCell.textContent = record.time;
+            
+            const purposeCell = document.createElement('td');
+            purposeCell.textContent = record.purpose;
+            
+            // Add cells to row
+            row.appendChild(memberCell);
+            row.appendChild(dateCell);
+            row.appendChild(timeCell);
+            row.appendChild(purposeCell);
+            
+            // Add row to table
+            attendanceRecordsBody.appendChild(row);
+          });
+          
+          // Update stats
+          todayCountElement.textContent = todayCount;
+          totalCountElement.textContent = records.length;
+        }
+        
+        // Format date for display
+        function formatDate(dateString) {
+          const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+          return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+        
+        // Handle form submission
+        attendanceForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Get form values
+          const memberId = memberSelect.value;
+          const memberName = memberSelect.options[memberSelect.selectedIndex].text;
+          const date = checkInDateInput.value;
+          const time = checkInTimeInput.value;
+          const purpose = purposeSelect.value;
+          
+          // Validate
+          if (!memberId || !date || !time || !purpose) {
+            alert('Please fill in all fields');
+            return;
+          }
+          
+          // Create attendance record
+          const attendanceRecord = {
+            memberId,
+            memberName,
+            date,
+            time,
+            purpose,
+            timestamp: new Date().toISOString()
+          };
+          
+          // Add to database
+          const collection = 'gym_attendance';
+          GymDB.insert(collection, attendanceRecord);
+          
+          // Reset form and reload records
+          attendanceForm.reset();
+          
+          // Reset date and time to current
+          const now = new Date();
+          const dateString = now.toISOString().split('T')[0];
+          checkInDateInput.value = dateString;
+          
+          const hours = String(now.getHours()).padStart(2, '0');
+          const minutes = String(now.getMinutes()).padStart(2, '0');
+          checkInTimeInput.value = `${hours}:${minutes}`;
+          
+          loadAttendanceRecords();
+          
+          // Show success message
+          alert('Check-in recorded successfully');
+        });
+        
+        // Initial load
+        loadMembers();
+        loadAttendanceRecords();
+      });
+    </script>
+  </body>
+</html> 

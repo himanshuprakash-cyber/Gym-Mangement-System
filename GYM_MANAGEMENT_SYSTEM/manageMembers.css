@@ -1,0 +1,141 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background-color: #f5f7fa;
+  background-image: linear-gradient(135deg, #f5f7fa 0%, #e6eaef 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.Container {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+  padding: 30px;
+}
+
+#h1 {
+  color: #2d6a4f;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+h2 {
+  color: #2d6a4f;
+  margin-bottom: 25px;
+  font-size: 20px;
+  border-bottom: 2px solid #eaeaea;
+  padding-bottom: 10px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"] {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: #40916c;
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+}
+
+input[type="radio"] {
+  margin-right: 5px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+input[type="radio"]:first-of-type {
+  margin-left: 0;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 12px 20px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+#btn2 {
+  background-color: #40916c;
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
+
+#btn2:hover {
+  background-color: #2d6a4f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(45, 106, 79, 0.2);
+}
+
+#btn1 {
+  background-color: #e2e8f0;
+  color: #4a5568;
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  text-align: center;
+}
+
+#btn1:hover {
+  background-color: #cbd5e0;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  .Container {
+    padding: 20px;
+  }
+  
+  #h1 {
+    font-size: 24px;
+  }
+  
+  h2 {
+    font-size: 18px;
+  }
+  
+  button {
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+}

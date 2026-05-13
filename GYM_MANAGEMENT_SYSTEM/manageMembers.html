@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Member Info</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      /* Navigation bar styles */
+      header {
+        background-color: rgba(18, 18, 18, 0.9);
+        padding: 15px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+      }
+
+      .nav-container {
+        width: 98%;
+        max-width: 1800px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: #FF8C00;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-decoration: none;
+      }
+
+      .logo i {
+        font-size: 1.8rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+      }
+
+      .nav-links a {
+        color: #e0e0e0;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+        position: relative;
+        padding: 5px 0;
+      }
+
+      .nav-links a:hover {
+        color: #FF8C00;
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #FF8C00;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Main content container */
+      .main-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 0;
+      }
+
+      .Container {
+        width: 90%;
+        max-width: 700px;
+        padding: 2rem;
+        border-radius: 10px;
+        background-color: rgba(40, 40, 40, 0.7);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(8px);
+        margin: 2rem 0;
+      }
+
+      #h1 {
+        font-size: 2.5rem;
+        text-align: center;
+        color: #FF8C00;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+        margin-bottom: 1.5rem;
+      }
+
+      h2 {
+        color: #FF8C00;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #FF8C00;
+      }
+
+      label input[type="radio"] {
+        margin-right: 8px;
+        vertical-align: middle;
+      }
+
+      label:has(input[type="radio"]) {
+        display: inline-block;
+        margin-right: 20px;
+        color: #e0e0e0;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="number"],
+      input[type="date"],
+      select {
+        width: 100%;
+        padding: 12px;
+        background-color: rgba(30, 30, 30, 0.8);
+        border: 1px solid #444;
+        border-radius: 5px;
+        color: #fff;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1rem;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+      }
+
+      select {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        padding-right: 30px;
+      }
+
+      select option {
+        background-color: #232323;
+        color: #fff;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #FF8C00;
+        box-shadow: 0 0 8px rgba(255, 140, 0, 0.5);
+      }
+
+      input[type="radio"] {
+        accent-color: #FF8C00;
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+      }
+
+      #btn1, #btn2 {
+        padding: 12px 24px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: block;
+        margin: 1rem 0;
+        width: 100%;
+      }
+
+      #btn2 {
+        background: linear-gradient(135deg, #FF8C00, #E67A00);
+        box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+      }
+
+      #btn1 {
+        background: linear-gradient(135deg, #444, #333);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      #btn2:hover, #btn1:hover {
+        transform: translateY(-3px);
+      }
+
+      #btn2:hover {
+        box-shadow: 0 8px 20px rgba(255, 140, 0, 0.6);
+        background: linear-gradient(135deg, #FFA333, #FF8C00);
+      }
+
+      #btn1:hover {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      /* Wide container styles */
+      .wide-container {
+        width: 98%;
+        max-width: 1800px;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+      
+      .content-card {
+        background: rgba(40, 40, 40, 0.7);
+        border-radius: 10px;
+        padding: 2rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        margin-bottom: 2rem;
+      }
+      
+      /* Form layout for larger screens */
+      .form-layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 1.5rem;
+      }
+      
+      /* Table styles for member list */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1.5rem;
+        overflow-x: auto;
+      }
+      
+      th, td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #444;
+      }
+      
+      th {
+        background-color: rgba(255, 140, 0, 0.2);
+        color: #FF8C00;
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+      }
+      
+      tr:hover {
+        background-color: rgba(255, 140, 0, 0.1);
+      }
+      
+      /* Stats section */
+      .stats-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      
+      .stat-card {
+        background: rgba(50, 50, 50, 0.7);
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      
+      .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #FF8C00;
+        margin: 0.5rem 0;
+      }
+      
+      .stat-label {
+        color: #e0e0e0;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      
+      /* Action buttons */
+      .action-button {
+        padding: 8px 15px;
+        border: none;
+        border-radius: 5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-right: 5px;
+        color: white;
+      }
+      
+      .view-btn {
+        background-color: #444;
+      }
+      
+      .edit-btn {
+        background-color: #FF8C00;
+      }
+      
+      .delete-btn {
+        background-color: #f44336;
+      }
+      
+      /* Make container wider on larger screens */
+      @media (min-width: 1600px) {
+        .wide-container, .nav-container {
+          max-width: 1920px;
+        }
+      }
+    </style>
+    <script src="database.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Check if database is initialized
+        if (window.GymDB) {
+          // Apply wide layout CSS
+          GymDB.applyWideLayoutCSS();
+          displayMembersList();
+          
+          // Initialize the form validation and setup
+          initializeMembershipForm();
+          
+          // Direct initialization of the today's date to ensure it's always set
+          setTodayAsJoinDate();
+        } else {
+          console.error('Database not initialized');
+          const errorMsg = document.createElement('div');
+          errorMsg.style.backgroundColor = 'rgba(244, 67, 54, 0.1)';
+          errorMsg.style.padding = '15px';
+          errorMsg.style.borderRadius = '5px';
+          errorMsg.style.borderLeft = '4px solid #F44336';
+          errorMsg.style.marginBottom = '20px';
+          errorMsg.innerHTML = '<h3 style="margin-top:0; color: #F44336;">Error</h3><p>Database not initialized. Please refresh the page or contact support.</p>';
+          document.getElementById('memberListContainer').appendChild(errorMsg);
+        }
+      });
+      
+      // Set today's date as join date
+      function setTodayAsJoinDate() {
+        const today = new Date().toISOString().split('T')[0];
+        const joinDateInput = document.getElementById('joinDate');
+        if (joinDateInput) {
+          joinDateInput.value = today;
+        }
+      }
+      
+      // Initialize the membership form with validation and event handlers
+      function initializeMembershipForm() {
+        // Set up event listeners for buttons
+        document.getElementById('showRegistrationFormBtn').addEventListener('click', function() {
+          document.getElementById('memberListContainer').style.display = 'none';
+          document.getElementById('memberForm').style.display = 'block';
+          document.getElementById('showRegistrationFormBtn').style.display = 'none';
+          
+          // Reset the form
+          document.getElementById('memberForm').reset();
+          
+          // Set today's date as default for join date
+          const today = new Date().toISOString().split('T')[0];
+          document.getElementById('joinDate').value = today;
+          
+          // Clear calculated fields
+          document.getElementById('expiryDate').value = '';
+          document.getElementById('totalAmount').value = '';
+        });
+        
+        document.getElementById('cancelBtn').addEventListener('click', function() {
+          document.getElementById('memberForm').style.display = 'none';
+          document.getElementById('memberListContainer').style.display = 'block';
+          document.getElementById('showRegistrationFormBtn').style.display = 'block';
+        });
+        
+        // Remove previous event listeners if they exist (to prevent duplicates)
+        const membershipTypeSelect = document.getElementById('membershipType');
+        const membershipDurationSelect = document.getElementById('membershipDuration');
+        const joinDateInput = document.getElementById('joinDate');
+        const customEndDateInput = document.getElementById('customEndDate');
+        
+        // Clone and replace elements to remove old event listeners
+        const newMembershipTypeSelect = membershipTypeSelect.cloneNode(true);
+        const newMembershipDurationSelect = membershipDurationSelect.cloneNode(true);
+        const newJoinDateInput = joinDateInput.cloneNode(true);
+        const newCustomEndDateInput = customEndDateInput.cloneNode(true);
+        
+        membershipTypeSelect.parentNode.replaceChild(newMembershipTypeSelect, membershipTypeSelect);
+        membershipDurationSelect.parentNode.replaceChild(newMembershipDurationSelect, membershipDurationSelect);
+        joinDateInput.parentNode.replaceChild(newJoinDateInput, joinDateInput);
+        customEndDateInput.parentNode.replaceChild(newCustomEndDateInput, customEndDateInput);
+        
+        // Add event listeners for form calculations
+        document.getElementById('membershipType').addEventListener('change', function() {
+          console.log('Membership type changed, calculating...');
+          calculateExpiry();
+        });
+        
+        document.getElementById('membershipDuration').addEventListener('change', function() {
+          console.log('Membership duration changed, handling...');
+          handleDurationChange();
+        });
+        
+        document.getElementById('joinDate').addEventListener('change', function() {
+          console.log('Join date changed, calculating...');
+          calculateExpiry();
+        });
+        
+        document.getElementById('customEndDate').addEventListener('change', function() {
+          console.log('Custom end date changed, updating price...');
+          updatePriceForCustomDuration();
+        });
+        
+        // Add validation for the form submission
+        const submitBtn = document.getElementById('btn2');
+        const newSubmitBtn = submitBtn.cloneNode(true);
+        submitBtn.parentNode.replaceChild(newSubmitBtn, submitBtn);
+        
+        document.getElementById('btn2').addEventListener('click', function(event) {
+          // Check if membership type and duration are selected
+          const membershipType = document.getElementById('membershipType').value;
+          const membershipDuration = document.getElementById('membershipDuration').value;
+          const totalAmount = document.getElementById('totalAmount').value;
+          
+          if (!membershipType) {
+            alert('Please select a membership type');
+            document.getElementById('membershipType').focus();
+            return;
+          }
+          
+          if (!membershipDuration) {
+            alert('Please select a membership duration');
+            document.getElementById('membershipDuration').focus();
+            return;
+          }
+          
+          if (!totalAmount) {
+            alert('Please complete the form to calculate the total amount');
+            return;
+          }
+          
+          // If validation passes, submit the form
+          handleFormSubmit(event);
+        });
+      }
+      
+      function displayMembersList() {
+        const membersContainer = document.getElementById('memberListContainer');
+        membersContainer.innerHTML = ''; // Clear the container
+        
+        // Get all members
+        const members = GymDB.getAll(GymDB.collections.members);
+        
+        // Calculate stats
+        const activeMembers = members.filter(member => member.status !== 'Inactive').length;
+        let totalMonthlyRevenue = 0;
+        
+        members.forEach(member => {
+          if (member.status !== 'Inactive') {
+            switch(member.membershipType) {
+              case 'Basic': 
+                totalMonthlyRevenue += 1000;
+                break;
+              case 'Premium': 
+                totalMonthlyRevenue += 2000;
+                break;
+              case 'VIP': 
+                totalMonthlyRevenue += 3500;
+                break;
+            }
+          }
+        });
+        
+        // Add stats section
+        const statsSection = document.createElement('div');
+        statsSection.className = 'stats-section';
+        
+        // Total members stat
+        const totalMembersStat = document.createElement('div');
+        totalMembersStat.className = 'stat-card';
+        totalMembersStat.innerHTML = `
+          <i class="fas fa-users" style="font-size: 2rem; color: #FF8C00;"></i>
+          <div class="stat-value">${members.length}</div>
+          <div class="stat-label">Total Members</div>
+        `;
+        
+        // Active members stat
+        const activeMembersStat = document.createElement('div');
+        activeMembersStat.className = 'stat-card';
+        activeMembersStat.innerHTML = `
+          <i class="fas fa-user-check" style="font-size: 2rem; color: #FF8C00;"></i>
+          <div class="stat-value">${activeMembers}</div>
+          <div class="stat-label">Active Members</div>
+        `;
+        
+        // Monthly revenue stat
+        const revenueStat = document.createElement('div');
+        revenueStat.className = 'stat-card';
+        revenueStat.innerHTML = `
+          <i class="fas fa-rupee-sign" style="font-size: 2rem; color: #FF8C00;"></i>
+          <div class="stat-value">₹${totalMonthlyRevenue.toLocaleString('en-IN')}</div>
+          <div class="stat-label">Monthly Revenue</div>
+        `;
+        
+        statsSection.appendChild(totalMembersStat);
+        statsSection.appendChild(activeMembersStat);
+        statsSection.appendChild(revenueStat);
+        membersContainer.appendChild(statsSection);
+        
+        // Add title and stats
+        const statsDiv = document.createElement('div');
+        statsDiv.style.backgroundColor = 'rgba(255, 140, 0, 0.1)';
+        statsDiv.style.padding = '15px';
+        statsDiv.style.borderRadius = '5px';
+        statsDiv.style.marginBottom = '20px';
+        statsDiv.style.textAlign = 'center';
+        
+        const title = document.createElement('h3');
+        title.textContent = 'Member List';
+        title.style.color = '#FF8C00';
+        title.style.marginTop = '0';
+        
+        const statsText = document.createElement('p');
+        statsText.textContent = `${members.length} total members registered`;
+        statsText.style.marginBottom = '0';
+        
+        statsDiv.appendChild(title);
+        statsDiv.appendChild(statsText);
+        membersContainer.appendChild(statsDiv);
+        
+        if (members.length === 0) {
+          const noMembers = document.createElement('p');
+          noMembers.textContent = 'No members found. Use the button below to add members.';
+          noMembers.style.textAlign = 'center';
+          noMembers.style.color = '#b0b0b0';
+          noMembers.style.padding = '20px';
+          membersContainer.appendChild(noMembers);
+        } else {
+          // Add member stats
+          addMemberStats(membersContainer, members);
+          
+          // Create responsive table
+          const tableWrapper = document.createElement('div');
+          tableWrapper.style.overflowX = 'auto';
+          
+          const table = document.createElement('table');
+          
+          // Create table header
+          const thead = document.createElement('thead');
+          const headerRow = document.createElement('tr');
+          
+          const headers = ['Name', 'Gender', 'Email', 'Phone', 'Membership', 'Status', 'Joined', 'Expires', 'Actions'];
+          
+          headers.forEach(headerText => {
+            const th = document.createElement('th');
+            th.textContent = headerText;
+            headerRow.appendChild(th);
+          });
+          
+          thead.appendChild(headerRow);
+          table.appendChild(thead);
+          
+          // Create table body
+          const tbody = document.createElement('tbody');
+          
+          members.forEach(member => {
+            const row = document.createElement('tr');
+            
+            // Name cell
+            const nameCell = document.createElement('td');
+            nameCell.textContent = `${member.firstName} ${member.lastName}`;
+            row.appendChild(nameCell);
+            
+            // Gender cell
+            const genderCell = document.createElement('td');
+            genderCell.textContent = member.gender || '-';
+            row.appendChild(genderCell);
+            
+            // Email cell
+            const emailCell = document.createElement('td');
+            emailCell.textContent = member.email;
+            row.appendChild(emailCell);
+            
+            // Phone cell
+            const phoneCell = document.createElement('td');
+            phoneCell.textContent = member.phone || member.number || '-';
+            row.appendChild(phoneCell);
+            
+            // Membership type cell
+            const membershipCell = document.createElement('td');
+            membershipCell.textContent = member.membershipType || '-';
+            row.appendChild(membershipCell);
+            
+            // Status cell
+            const statusCell = document.createElement('td');
+            const statusSpan = document.createElement('span');
+            
+            // Check if membership is expired
+            let isExpired = false;
+            let status = member.status || 'Active';
+            
+            if (member.membershipExpiry) {
+              const today = new Date();
+              const expiryDate = new Date(member.membershipExpiry);
+              
+              if (today > expiryDate) {
+                isExpired = true;
+                status = 'Expired';
+              }
+            }
+            
+            statusSpan.textContent = status;
+            statusSpan.style.padding = '4px 8px';
+            statusSpan.style.borderRadius = '4px';
+            statusSpan.style.fontSize = '0.8rem';
+            statusSpan.style.fontWeight = '600';
+            
+            if (isExpired || status === 'Inactive') {
+              statusSpan.style.backgroundColor = 'rgba(244, 67, 54, 0.2)';
+              statusSpan.style.color = '#f44336';
+            } else {
+              statusSpan.style.backgroundColor = 'rgba(76, 175, 80, 0.2)';
+              statusSpan.style.color = '#4caf50';
+            }
+            
+            statusCell.appendChild(statusSpan);
+            row.appendChild(statusCell);
+            
+            // Joined cell
+            const joinedCell = document.createElement('td');
+            joinedCell.textContent = member.joinDate ? new Date(member.joinDate).toLocaleDateString() : '-';
+            row.appendChild(joinedCell);
+            
+            // Expiry cell
+            const expiryCell = document.createElement('td');
+            if (member.membershipExpiry) {
+              const expiryDate = new Date(member.membershipExpiry);
+              expiryCell.textContent = expiryDate.toLocaleDateString();
+              
+              // Highlight expiry date if it's within 7 days
+              const today = new Date();
+              const daysUntilExpiry = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+              
+              if (daysUntilExpiry <= 7 && daysUntilExpiry > 0) {
+                expiryCell.style.color = '#FF8C00';
+                expiryCell.style.fontWeight = 'bold';
+              } else if (daysUntilExpiry <= 0) {
+                expiryCell.style.color = '#f44336';
+                expiryCell.style.fontWeight = 'bold';
+              }
+            } else {
+              expiryCell.textContent = '-';
+            }
+            row.appendChild(expiryCell);
+            
+            // Actions cell
+            const actionsCell = document.createElement('td');
+            
+            // View button
+            const viewBtn = document.createElement('button');
+            viewBtn.textContent = 'View';
+            viewBtn.className = 'action-button view-btn';
+            viewBtn.dataset.id = member.id;
+            
+            // Edit button
+            const editBtn = document.createElement('button');
+            editBtn.textContent = 'Edit';
+            editBtn.className = 'action-button edit-btn';
+            editBtn.dataset.id = member.id;
+            
+            // Delete button
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Delete';
+            deleteBtn.className = 'action-button delete-btn';
+            deleteBtn.dataset.id = member.id;
+            
+            actionsCell.appendChild(viewBtn);
+            actionsCell.appendChild(editBtn);
+            actionsCell.appendChild(deleteBtn);
+            row.appendChild(actionsCell);
+            
+            tbody.appendChild(row);
+          });
+          
+          table.appendChild(tbody);
+          tableWrapper.appendChild(table);
+          membersContainer.appendChild(tableWrapper);
+          
+          // Add event listeners to buttons
+          document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+              const memberId = this.dataset.id;
+              viewMemberDetails(memberId);
+            });
+          });
+          
+          document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+              const memberId = this.dataset.id;
+              editMember(memberId);
+            });
+          });
+          
+          document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+              const memberId = this.dataset.id;
+              deleteMember(memberId);
+            });
+          });
+        }
+      }
+      
+      // Function to view member details in a modal
+      function viewMemberDetails(memberId) {
+        const member = GymDB.getById(GymDB.collections.members, memberId);
+        if (!member) {
+          alert('Member not found');
+          return;
+        }
+        
+        const detailsContent = document.getElementById('memberDetailsContent');
+        detailsContent.innerHTML = `
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px;">
+            <div>
+              <p style="margin: 5px 0; font-weight: bold;">Name:</p>
+              <p style="margin: 5px 0 15px 0;">${member.firstName} ${member.lastName}</p>
+              
+              <p style="margin: 5px 0; font-weight: bold;">Gender:</p>
+              <p style="margin: 5px 0 15px 0;">${member.gender || 'Not specified'}</p>
+              
+              <p style="margin: 5px 0; font-weight: bold;">Email:</p>
+              <p style="margin: 5px 0 15px 0;">${member.email || 'Not specified'}</p>
+              
+              <p style="margin: 5px 0; font-weight: bold;">Address:</p>
+              <p style="margin: 5px 0 15px 0;">${member.address || 'Not specified'}</p>
+            </div>
+            
+            <div>
+              <p style="margin: 5px 0; font-weight: bold;">Phone:</p>
+              <p style="margin: 5px 0 15px 0;">${member.phone || member.number || 'Not specified'}</p>
+              
+              <p style="margin: 5px 0; font-weight: bold;">Membership Type:</p>
+              <p style="margin: 5px 0 15px 0;">${member.membershipType || 'Not specified'}</p>
+              
+              <p style="margin: 5px 0; font-weight: bold;">Status:</p>
+              <p style="margin: 5px 0 15px 0;">${getMemberStatus(member)}</p>
+              
+              <p style="margin: 5px 0; font-weight: bold;">Join Date:</p>
+              <p style="margin: 5px 0 15px 0;">${member.joinDate ? new Date(member.joinDate).toLocaleDateString() : 'Not specified'}</p>
+            </div>
+          </div>
+          
+          <div style="background-color: rgba(255, 140, 0, 0.1); padding: 15px; border-radius: 5px; margin-top: 10px;">
+            <h4 style="margin-top: 0; color: #FF8C00;">Membership Details</h4>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+              <div>
+                <p style="margin: 5px 0; font-weight: bold;">Duration:</p>
+                <p style="margin: 5px 0 15px 0;">${getMembershipDuration(member) || 'Not specified'}</p>
+                
+                <p style="margin: 5px 0; font-weight: bold;">Expiry Date:</p>
+                <p style="margin: 5px 0 15px 0;">${member.membershipExpiry ? new Date(member.membershipExpiry).toLocaleDateString() : 'Not specified'}</p>
+              </div>
+              
+              <div>
+                <p style="margin: 5px 0; font-weight: bold;">Total Paid:</p>
+                <p style="margin: 5px 0 15px 0;">${member.totalPaid ? '₹ ' + parseInt(member.totalPaid).toLocaleString('en-IN') : 'Not specified'}</p>
+                
+                <p style="margin: 5px 0; font-weight: bold;">Registration Date:</p>
+                <p style="margin: 5px 0 15px 0;">${member.registrationDate ? new Date(member.registrationDate).toLocaleDateString() : 'Not specified'}</p>
+              </div>
+            </div>
+            
+            ${getRemainingDaysMessage(member)}
+          </div>
+        `;
+        
+        // Show the modal
+        document.getElementById('memberDetailsModal').style.display = 'block';
+      }
+      
+      // Helper function to get formatted member status
+      function getMemberStatus(member) {
+        // Check if membership is expired
+        let isExpired = false;
+        let status = member.status || 'Active';
+        
+        if (member.membershipExpiry) {
+          const today = new Date();
+          const expiryDate = new Date(member.membershipExpiry);
+          
+          if (today > expiryDate) {
+            isExpired = true;
+            status = 'Expired';
+          }
+        }
+        
+        return status;
+      }
+      
+      // Helper function to get membership duration in human-readable format
+      function getMembershipDuration(member) {
+        if (!member.membershipDuration) return 'Not specified';
+        
+        switch(member.membershipDuration) {
+          case '1month':
+            return '1 Month';
+          case '3months':
+            return '3 Months';
+          case '6months':
+            return '6 Months';
+          case '1year':
+            return '1 Year';
+          case 'custom':
+            // Calculate custom duration
+            if (member.joinDate && member.membershipExpiry) {
+              const startDate = new Date(member.joinDate);
+              const endDate = new Date(member.membershipExpiry);
+              
+              // Calculate months between dates
+              const startMonth = startDate.getMonth() + startDate.getFullYear() * 12;
+              const endMonth = endDate.getMonth() + endDate.getFullYear() * 12;
+              const months = endMonth - startMonth;
+              
+              if (months === 1) return '1 Month (Custom)';
+              return `${months} Months (Custom)`;
+            }
+            return 'Custom';
+          default:
+            return member.membershipDuration;
+        }
+      }
+      
+      // Helper function to get remaining days message
+      function getRemainingDaysMessage(member) {
+        if (!member.membershipExpiry) return '';
+        
+        const today = new Date();
+        const expiryDate = new Date(member.membershipExpiry);
+        const daysUntilExpiry = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+        
+        if (daysUntilExpiry > 0) {
+          return `
+            <div style="background-color: ${daysUntilExpiry <= 7 ? 'rgba(255, 140, 0, 0.2)' : 'rgba(76, 175, 80, 0.2)'}; 
+                        padding: 10px; 
+                        border-radius: 5px; 
+                        margin-top: 15px; 
+                        text-align: center;">
+              <p style="margin: 0; 
+                        font-weight: 600; 
+                        color: ${daysUntilExpiry <= 7 ? '#FF8C00' : '#4caf50'};">
+                ${daysUntilExpiry} days remaining until membership expires
+              </p>
+            </div>
+          `;
+        } else {
+          return `
+            <div style="background-color: rgba(244, 67, 54, 0.2); 
+                        padding: 10px; 
+                        border-radius: 5px; 
+                        margin-top: 15px; 
+                        text-align: center;">
+              <p style="margin: 0; font-weight: 600; color: #f44336;">
+                Membership expired ${Math.abs(daysUntilExpiry)} days ago
+              </p>
+            </div>
+          `;
+        }
+      }
+      
+      // Function to show edit form for a member
+      function editMember(memberId) {
+        const member = GymDB.getById(GymDB.collections.members, memberId);
+        if (!member) {
+          alert('Member not found');
+          return;
+        }
+        
+        // Populate form with member data
+        document.getElementById('editMemberId').value = member.id;
+        document.getElementById('editFirstName').value = member.firstName || '';
+        document.getElementById('editLastName').value = member.lastName || '';
+        
+        // Set gender radio button
+        if (member.gender === 'Male') {
+          document.getElementById('editMale').checked = true;
+        } else if (member.gender === 'Female') {
+          document.getElementById('editFemale').checked = true;
+        }
+        
+        document.getElementById('editEmail').value = member.email || '';
+        document.getElementById('editAddress').value = member.address || '';
+        document.getElementById('editPhone').value = member.phone || member.number || '';
+        
+        // Set membership type
+        document.getElementById('editMembershipType').value = member.membershipType || '';
+        
+        // Format date for the date input (YYYY-MM-DD)
+        if (member.joinDate) {
+          const joinDate = new Date(member.joinDate);
+          const formattedDate = joinDate.toISOString().split('T')[0];
+          document.getElementById('editJoinDate').value = formattedDate;
+        } else {
+          document.getElementById('editJoinDate').value = '';
+        }
+        
+        // Set membership expiry date if available
+        if (member.membershipExpiry) {
+          const expiryDate = new Date(member.membershipExpiry);
+          const formattedDate = expiryDate.toISOString().split('T')[0];
+          document.getElementById('editExpiryDate').value = formattedDate;
+        } else {
+          document.getElementById('editExpiryDate').value = '';
+        }
+        
+        // Set membership duration if available
+        document.getElementById('editMembershipDuration').value = member.membershipDuration || '';
+        
+        // Set total paid if available (remove currency symbol and formatting)
+        if (member.totalPaid) {
+          const totalPaid = parseInt(member.totalPaid);
+          document.getElementById('editTotalPaid').value = totalPaid;
+        } else {
+          document.getElementById('editTotalPaid').value = '';
+        }
+        
+        document.getElementById('editStatus').value = member.status || 'Active';
+        
+        // Show the modal
+        document.getElementById('editMemberModal').style.display = 'block';
+      }
+      
+      // Function to update member data
+      function updateMember() {
+        const memberId = document.getElementById('editMemberId').value;
+        const member = GymDB.getById(GymDB.collections.members, memberId);
+        
+        if (!member) {
+          alert('Member not found');
+          return;
+        }
+        
+        // Get form values
+        const firstName = document.getElementById('editFirstName').value;
+        const lastName = document.getElementById('editLastName').value;
+        const gender = document.querySelector('input[name="editGender"]:checked')?.value || '';
+        const email = document.getElementById('editEmail').value;
+        const address = document.getElementById('editAddress').value;
+        const phone = document.getElementById('editPhone').value;
+        const membershipType = document.getElementById('editMembershipType').value;
+        const joinDate = document.getElementById('editJoinDate').value;
+        const expiryDate = document.getElementById('editExpiryDate').value;
+        const membershipDuration = document.getElementById('editMembershipDuration').value;
+        const totalPaid = document.getElementById('editTotalPaid').value;
+        const status = document.getElementById('editStatus').value;
+        
+        // Update member object
+        const updatedMember = {
+          ...member,
+          firstName,
+          lastName,
+          fullName: `${firstName} ${lastName}`,
+          gender,
+          email,
+          address,
+          phone,
+          membershipType,
+          joinDate,
+          membershipExpiry: expiryDate,
+          membershipDuration,
+          totalPaid: totalPaid ? totalPaid.toString() : '',
+          status
+        };
+        
+        // Update in database
+        GymDB.update(GymDB.collections.members, memberId, updatedMember);
+        
+        // Close the modal
+        closeModal('editMemberModal');
+        
+        // Refresh the members list
+        displayMembersList();
+        
+        // Show success message
+        alert(`${firstName} ${lastName}'s information has been updated successfully.`);
+      }
+      
+      // Function to delete a member
+      function deleteMember(memberId) {
+        const member = GymDB.getById(GymDB.collections.members, memberId);
+        
+        if (!member) {
+          alert('Member not found');
+          return;
+        }
+        
+        // Confirm deletion
+        if (confirm(`Are you sure you want to delete ${member.firstName} ${member.lastName}?`)) {
+          // Delete from database
+          GymDB.delete(GymDB.collections.members, memberId);
+          
+          // Refresh the members list
+          displayMembersList();
+          
+          // Show success message
+          alert(`${member.firstName} ${member.lastName} has been deleted successfully.`);
+        }
+      }
+      
+      // Function to close any modal
+      function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+      }
+      
+      function handleFormSubmit(event) {
+        event.preventDefault();
+        const form = document.getElementById('memberForm');
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+        const gender = document.querySelector('input[name="gender"]:checked')?.value || '';
+        const email = document.getElementById('email').value;
+        const address = document.getElementById('address').value;
+        const phone = document.getElementById('phone').value;
+        const membershipType = document.getElementById('membershipType').value;
+        const joinDate = document.getElementById('joinDate').value;
+        const expiryDate = document.getElementById('expiryDate').value;
+        const totalAmount = document.getElementById('totalAmount').value;
+        const membershipDuration = document.getElementById('membershipDuration').value;
+        
+        // Check if database is initialized
+        if (!window.GymDB) {
+          alert('Database not initialized. Please try again later.');
+          return;
+        }
+        
+        // Create member object
+        const memberData = {
+          firstName,
+          lastName,
+          fullName: `${firstName} ${lastName}`,
+          gender,
+          email,
+          address,
+          phone,
+          membershipType,
+          membershipDuration,
+          joinDate,
+          status: 'Active',
+          registrationDate: new Date().toISOString(),
+          lastCheckIn: null,
+          membershipExpiry: expiryDate,
+          totalPaid: totalAmount.replace(/[^0-9]/g, '')
+        };
+        
+        // Insert into database
+        const newMember = GymDB.insert(GymDB.collections.members, memberData);
+        
+        if (newMember) {
+          // Show success message
+          const successMsg = document.createElement('div');
+          successMsg.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+          successMsg.style.padding = '15px';
+          successMsg.style.borderRadius = '5px';
+          successMsg.style.borderLeft = '4px solid #4CAF50';
+          successMsg.style.marginBottom = '20px';
+          successMsg.style.color = '#f5f5f5';
+          successMsg.innerHTML = `
+            <h3 style="margin-top:0; color: #4CAF50;">Member Added Successfully!</h3>
+            <p>${firstName} ${lastName} has been registered with a ${membershipType} membership.</p>
+            <p>Membership period: ${new Date(joinDate).toLocaleDateString()} to ${new Date(expiryDate).toLocaleDateString()}</p>
+            <p>Amount paid: ${totalAmount}</p>
+            <p>Total members: ${GymDB.getAll(GymDB.collections.members).length}</p>
+          `;
+          
+          // Reset the form
+          form.reset();
+          
+          // Hide the form
+          form.style.display = 'none';
+          
+          // Show the success message in the members list container
+          const membersContainer = document.getElementById('memberListContainer');
+          membersContainer.innerHTML = '';
+          membersContainer.appendChild(successMsg);
+          
+          // Refresh the members list after a short delay
+          setTimeout(function() {
+            displayMembersList();
+            document.getElementById('memberListContainer').style.display = 'block';
+            document.getElementById('showRegistrationFormBtn').style.display = 'block';
+          }, 1500);
+        } else {
+          alert('Error adding member. Please try again.');
+        }
+      }
+      
+      // Function to handle duration change
+      function handleDurationChange() {
+        console.log('Duration changed function called');
+        const durationSelect = document.getElementById('membershipDuration');
+        const customEndDateGroup = document.getElementById('customEndDateGroup');
+        const membershipTypeSelect = document.getElementById('membershipType');
+        
+        // Check if membership type is selected
+        if (!membershipTypeSelect.value) {
+          alert('Please select a Membership Type first');
+          membershipTypeSelect.focus();
+          durationSelect.value = '';
+          return;
+        }
+        
+        if (durationSelect.value === 'custom') {
+          customEndDateGroup.style.display = 'block';
+          // Clear the expiry date when switching to custom to avoid confusion
+          document.getElementById('expiryDate').value = '';
+          document.getElementById('totalAmount').value = '';
+        } else {
+          customEndDateGroup.style.display = 'none';
+          calculateExpiry();
+        }
+      }
+      
+      // Function to calculate membership expiry date
+      function calculateExpiry() {
+        console.log('Calculate expiry called');
+        
+        const joinDateInput = document.getElementById('joinDate');
+        const durationSelect = document.getElementById('membershipDuration');
+        const expiryDateInput = document.getElementById('expiryDate');
+        const membershipTypeSelect = document.getElementById('membershipType');
+        const totalAmountInput = document.getElementById('totalAmount');
+        
+        if (!joinDateInput.value) {
+          console.log('No join date, setting today');
+          setTodayAsJoinDate();
+        }
+        
+        if (!membershipTypeSelect.value) {
+          console.log('Membership type not selected');
+          totalAmountInput.value = '';
+          expiryDateInput.value = '';
+          return;
+        }
+        
+        if (!durationSelect.value) {
+          console.log('Duration not selected');
+          totalAmountInput.value = '';
+          expiryDateInput.value = '';
+          return;
+        }
+        
+        console.log('All fields are set, calculating...');
+        console.log('Membership type:', membershipTypeSelect.value);
+        console.log('Duration:', durationSelect.value);
+        console.log('Join date:', joinDateInput.value);
+        
+        const joinDate = new Date(joinDateInput.value);
+        let expiryDate = new Date(joinDate);
+        let monthsToAdd = 0;
+        
+        // Calculate expiry date based on duration
+        switch (durationSelect.value) {
+          case '1month':
+            monthsToAdd = 1;
+            break;
+          case '3months':
+            monthsToAdd = 3;
+            break;
+          case '6months':
+            monthsToAdd = 6;
+            break;
+          case '1year':
+            monthsToAdd = 12;
+            break;
+          case 'custom':
+            const customEndDateInput = document.getElementById('customEndDate');
+            if (customEndDateInput.value) {
+              expiryDate = new Date(customEndDateInput.value);
+              
+              // Calculate number of months between dates for price calculation
+              const startMonth = joinDate.getMonth() + joinDate.getFullYear() * 12;
+              const endMonth = expiryDate.getMonth() + expiryDate.getFullYear() * 12;
+              monthsToAdd = endMonth - startMonth;
+              
+              if (monthsToAdd <= 0) {
+                alert('End date must be after start date');
+                customEndDateInput.value = '';
+                return;
+              }
+            } else {
+              console.log('Custom end date not set');
+              return;
+            }
+            break;
+        }
+        
+        console.log('Months to add:', monthsToAdd);
+        
+        if (durationSelect.value !== 'custom') {
+          // Add months to get expiry date
+          expiryDate.setMonth(expiryDate.getMonth() + monthsToAdd);
+          // Subtract one day so it expires at the end of the previous day
+          expiryDate.setDate(expiryDate.getDate() - 1);
+        }
+        
+        // Format expiry date for the input
+        const formattedExpiryDate = expiryDate.toISOString().split('T')[0];
+        expiryDateInput.value = formattedExpiryDate;
+        console.log('Setting expiry date to:', formattedExpiryDate);
+        
+        // Calculate total amount
+        calculateTotalAmount(monthsToAdd);
+      }
+      
+      // Function to update price for custom duration
+      function updatePriceForCustomDuration() {
+        const joinDateInput = document.getElementById('joinDate');
+        const customEndDateInput = document.getElementById('customEndDate');
+        
+        if (!joinDateInput.value || !customEndDateInput.value) {
+          return;
+        }
+        
+        const joinDate = new Date(joinDateInput.value);
+        const endDate = new Date(customEndDateInput.value);
+        
+        // Calculate months between dates
+        const startMonth = joinDate.getMonth() + joinDate.getFullYear() * 12;
+        const endMonth = endDate.getMonth() + endDate.getFullYear() * 12;
+        const monthsDiff = endMonth - startMonth;
+        
+        if (monthsDiff <= 0) {
+          alert('End date must be after start date');
+          customEndDateInput.value = '';
+          return;
+        }
+        
+        // Set expiry date
+        const expiryDateInput = document.getElementById('expiryDate');
+        expiryDateInput.value = customEndDateInput.value;
+        
+        // Calculate total amount
+        calculateTotalAmount(monthsDiff);
+      }
+      
+      // Function to calculate total amount based on membership type and duration
+      function calculateTotalAmount(months) {
+        console.log('Calculate total amount called with months:', months);
+        
+        const membershipTypeSelect = document.getElementById('membershipType');
+        const totalAmountInput = document.getElementById('totalAmount');
+        
+        if (!membershipTypeSelect.value || !months) {
+          console.log('Missing required values for calculation');
+          totalAmountInput.value = '';
+          return;
+        }
+        
+        let monthlyRate = 0;
+        
+        // Get monthly rate based on membership type
+        switch (membershipTypeSelect.value) {
+          case 'Basic':
+            monthlyRate = 1000;
+            break;
+          case 'Premium':
+            monthlyRate = 2000;
+            break;
+          case 'VIP':
+            monthlyRate = 3500;
+            break;
+          default:
+            console.log('Unknown membership type:', membershipTypeSelect.value);
+            return;
+        }
+        
+        console.log('Monthly rate:', monthlyRate);
+        
+        // Calculate total amount with discounts for longer durations
+        let totalAmount = monthlyRate * months;
+        console.log('Initial amount:', totalAmount);
+        
+        // Apply discount for 3+ months
+        if (months >= 3 && months < 6) {
+          totalAmount *= 0.95; // 5% discount
+          console.log('Applied 5% discount');
+        } 
+        // Apply discount for 6+ months
+        else if (months >= 6 && months < 12) {
+          totalAmount *= 0.9; // 10% discount
+          console.log('Applied 10% discount');
+        } 
+        // Apply discount for 1+ year
+        else if (months >= 12) {
+          totalAmount *= 0.85; // 15% discount
+          console.log('Applied 15% discount');
+        }
+        
+        console.log('Final amount after discounts:', totalAmount);
+        
+        // Format total amount
+        totalAmountInput.value = '₹ ' + Math.round(totalAmount).toLocaleString('en-IN');
+        console.log('Set total amount input to:', totalAmountInput.value);
+      }
+      
+      // Function to add member statistics cards to the container
+      function addMemberStats(container, members) {
+        const statsSection = document.createElement('div');
+        statsSection.className = 'stats-section';
+        
+        // Calculate statistics
+        const totalMembers = members.length;
+        
+        let activeMembers = 0;
+        let expiredMembers = 0;
+        let expiringMembers = 0; // Members expiring in next 7 days
+        let totalRevenue = 0;
+        let monthlyRevenue = 0;
+        
+        const today = new Date();
+        
+        members.forEach(member => {
+          // Check if membership is expired
+          if (member.membershipExpiry) {
+            const expiryDate = new Date(member.membershipExpiry);
+            const daysUntilExpiry = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+            
+            if (daysUntilExpiry > 0) {
+              activeMembers++;
+              
+              // Check if expiring soon (within next 7 days)
+              if (daysUntilExpiry <= 7) {
+                expiringMembers++;
+              }
+            } else {
+              expiredMembers++;
+            }
+          } else {
+            activeMembers++; // Count as active if no expiry date set
+          }
+          
+          // Calculate revenue
+          if (member.totalPaid) {
+            const paid = parseInt(member.totalPaid);
+            if (!isNaN(paid)) {
+              totalRevenue += paid;
+              
+              // Estimate monthly revenue (assuming membership total was for current period)
+              if (member.membershipDuration) {
+                let months = 1;
+                
+                switch (member.membershipDuration) {
+                  case '1month':
+                    months = 1;
+                    break;
+                  case '3months':
+                    months = 3;
+                    break;
+                  case '6months':
+                    months = 6;
+                    break;
+                  case '1year':
+                    months = 12;
+                    break;
+                  case 'custom':
+                    // For custom duration, try to calculate months
+                    if (member.joinDate && member.membershipExpiry) {
+                      const startDate = new Date(member.joinDate);
+                      const endDate = new Date(member.membershipExpiry);
+                      
+                      // Calculate months between dates
+                      const startMonth = startDate.getMonth() + startDate.getFullYear() * 12;
+                      const endMonth = endDate.getMonth() + endDate.getFullYear() * 12;
+                      months = endMonth - startMonth;
+                      
+                      if (months <= 0) months = 1; // Safeguard
+                    }
+                    break;
+                }
+                
+                monthlyRevenue += paid / months;
+              }
+            }
+          }
+        });
+        
+        // Round monthly revenue
+        monthlyRevenue = Math.round(monthlyRevenue);
+        
+        // Create stats cards
+        const totalMembersCard = createStatCard('fas fa-users', totalMembers, 'Total Members');
+        const activeMembersCard = createStatCard('fas fa-user-check', activeMembers, 'Active Members');
+        const expiredMembersCard = createStatCard('fas fa-user-clock', expiredMembers, 'Expired Memberships');
+        const expiringMembersCard = createStatCard('fas fa-exclamation-triangle', expiringMembers, 'Expiring Soon');
+        const totalRevenueCard = createStatCard('fas fa-rupee-sign', '₹' + totalRevenue.toLocaleString('en-IN'), 'Total Revenue');
+        const monthlyRevenueCard = createStatCard('fas fa-chart-line', '₹' + monthlyRevenue.toLocaleString('en-IN'), 'Monthly Revenue');
+        
+        // Append all cards to the stats section
+        statsSection.appendChild(totalMembersCard);
+        statsSection.appendChild(activeMembersCard);
+        statsSection.appendChild(expiredMembersCard);
+        statsSection.appendChild(expiringMembersCard);
+        statsSection.appendChild(totalRevenueCard);
+        statsSection.appendChild(monthlyRevenueCard);
+        
+        // Append stats section to container
+        container.appendChild(statsSection);
+      }
+      
+      // Helper function to create a stat card
+      function createStatCard(iconClass, value, label) {
+        const card = document.createElement('div');
+        card.className = 'stat-card';
+        
+        card.innerHTML = `
+          <i class="${iconClass}" style="font-size: 2rem; color: #FF8C00;"></i>
+          <div class="stat-value">${value}</div>
+          <div class="stat-label">${label}</div>
+        `;
+        
+        return card;
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="homepage.html" class="logo">
+          <i class="fas fa-dumbbell"></i>
+          Gladiators
+        </a>
+        <div class="nav-links">
+          <a href="homepage.html">Home</a>
+          <a href="schedules.html">Classes</a>
+          <a href="manageMembers.html">Membership</a>
+          <a href="staff.html" class="auth-required admin-only">Staff</a>
+          <a href="trainers.html" class="auth-required">Trainers</a>
+          <a href="equipment.html" class="auth-required">Equipment</a>
+          <a href="attendance.html" class="auth-required">Attendance</a>
+          <a href="database-manager.html" class="auth-required admin-only">Database</a>
+          <a href="loginPage.html" id="loginLink">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="wide-container">
+      <div class="content-card">
+        <h1 id="h1">MANAGE GYM MEMBERS</h1>
+        
+        <div id="memberListContainer">
+          <!-- Member list will be shown here -->
+        </div>
+
+        <button id="showRegistrationFormBtn" style="background: linear-gradient(135deg, #FF8C00, #E67A00); padding: 12px 24px; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border: none; border-radius: 5px; color: white; cursor: pointer; transition: all 0.3s ease; display: block; margin: 1rem 0; width: 100%; box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);">REGISTER NEW MEMBER</button>
+
+        <form id="memberForm" style="display: none;">
+          <h2>Add New Member</h2>
+          
+          <div class="form-layout">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" placeholder="First Name" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Last Name" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <div>
+                <label style="display: inline-block; margin-right: 15px;">
+                  <input type="radio" id="male" name="gender" value="Male" />Male
+                </label>
+                <label style="display: inline-block;">
+                  <input type="radio" id="female" name="gender" value="Female" />Female
+                </label>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="Email" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="address">Address</label>
+              <input type="text" id="address" name="address" placeholder="Address" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="text" id="phone" name="phone" placeholder="Phone Number" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="membershipType">Membership Type</label>
+              <select id="membershipType" name="membershipType" required onchange="calculateExpiry()">
+                <option value="">Select Membership</option>
+                <option value="Basic">Basic (₹1,000/month)</option>
+                <option value="Premium">Premium (₹2,000/month)</option>
+                <option value="VIP">VIP (₹3,500/month)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="membershipDuration">Membership Duration</label>
+              <select id="membershipDuration" name="membershipDuration" required onchange="handleDurationChange()">
+                <option value="">Select Duration</option>
+                <option value="1month">1 Month</option>
+                <option value="3months">3 Months</option>
+                <option value="6months">6 Months</option>
+                <option value="1year">1 Year</option>
+                <option value="custom">Custom Date Range</option>
+              </select>
+            </div>
+            
+            <div class="form-group" id="joinDateGroup">
+              <label for="joinDate">Start Date</label>
+              <input type="date" id="joinDate" name="joinDate" required onchange="calculateExpiry()" />
+            </div>
+            
+            <div class="form-group" id="customEndDateGroup" style="display: none;">
+              <label for="customEndDate">End Date</label>
+              <input type="date" id="customEndDate" name="customEndDate" onchange="updatePriceForCustomDuration()" />
+            </div>
+            
+            <div class="form-group">
+              <label for="expiryDate">Membership Expiry</label>
+              <input type="date" id="expiryDate" name="expiryDate" readonly style="background-color: rgba(30, 30, 30, 0.8); border: 1px dashed #555;" />
+            </div>
+            
+            <div class="form-group">
+              <label for="totalAmount">Total Amount</label>
+              <input type="text" id="totalAmount" name="totalAmount" readonly style="background-color: rgba(30, 30, 30, 0.8); border: 1px dashed #555; font-weight: bold; color: #FF8C00;" />
+            </div>
+          </div>
+          
+          <button type="button" id="btn2">Add Member</button>
+          <button type="button" id="cancelBtn" style="background: linear-gradient(135deg, #444, #333); padding: 12px 24px; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border: none; border-radius: 5px; color: white; cursor: pointer; transition: all 0.3s ease; display: block; margin: 1rem 0; width: 100%; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);">Cancel</button>
+        </form>
+
+        <a href="homepage.html">
+          <button id="btn1">Back to Home</button>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Member Details Modal -->
+    <div id="memberDetailsModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Member Details</h2>
+          <span class="close" onclick="closeModal('memberDetailsModal')">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div id="memberDetailsContent">
+            <!-- Member details will be loaded here -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeModal('memberDetailsModal')">Close</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Edit Member Modal -->
+    <div id="editMemberModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Edit Member</h2>
+          <span class="close" onclick="closeModal('editMemberModal')">&times;</span>
+        </div>
+        <div class="modal-body">
+          <form id="editMemberForm">
+            <input type="hidden" id="editMemberId">
+            
+            <div class="form-layout">
+              <div class="form-group">
+                <label for="editFirstName">First Name</label>
+                <input type="text" id="editFirstName" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="editLastName">Last Name</label>
+                <input type="text" id="editLastName" required>
+              </div>
+              
+              <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                  <label><input type="radio" name="editGender" id="editMale" value="Male"> Male</label>
+                  <label><input type="radio" name="editGender" id="editFemale" value="Female"> Female</label>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="editEmail">Email</label>
+                <input type="email" id="editEmail">
+              </div>
+              
+              <div class="form-group">
+                <label for="editAddress">Address</label>
+                <input type="text" id="editAddress">
+              </div>
+              
+              <div class="form-group">
+                <label for="editPhone">Phone Number</label>
+                <input type="tel" id="editPhone">
+              </div>
+              
+              <div class="form-group">
+                <label for="editMembershipType">Membership Type</label>
+                <select id="editMembershipType" required>
+                  <option value="">Select Membership</option>
+                  <option value="Basic">Basic</option>
+                  <option value="Premium">Premium</option>
+                  <option value="VIP">VIP</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="editMembershipDuration">Membership Duration</label>
+                <select id="editMembershipDuration">
+                  <option value="">Select Duration</option>
+                  <option value="1month">1 Month</option>
+                  <option value="3months">3 Months</option>
+                  <option value="6months">6 Months</option>
+                  <option value="1year">1 Year</option>
+                  <option value="custom">Custom Date Range</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="editJoinDate">Start Date</label>
+                <input type="date" id="editJoinDate" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="editExpiryDate">Membership Expiry</label>
+                <input type="date" id="editExpiryDate">
+              </div>
+              
+              <div class="form-group">
+                <label for="editTotalPaid">Total Amount Paid</label>
+                <input type="number" id="editTotalPaid">
+              </div>
+              
+              <div class="form-group">
+                <label for="editStatus">Status</label>
+                <select id="editStatus" required>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="updateMember()">Update</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('editMemberModal')">Cancel</button>
+        </div>
+      </div>
+    </div>
+    
+    <style>
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.7);
+      }
+      
+      .modal-content {
+        background-color: #2d2d2d;
+        margin: 5% auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        width: 80%;
+        max-width: 900px;
+        animation: modalFadeIn 0.3s;
+      }
+      
+      .modal-header {
+        padding: 15px 20px;
+        border-bottom: 1px solid #444;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .modal-header h2 {
+        margin: 0;
+        color: #ff8c00;
+        text-align: left;
+      }
+      
+      .modal-body {
+        padding: 20px;
+        max-height: 70vh;
+        overflow-y: auto;
+      }
+      
+      .modal-footer {
+        padding: 15px 20px;
+        border-top: 1px solid #444;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      
+      .close {
+        color: #aaa;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      
+      .close:hover {
+        color: #ff8c00;
+      }
+      
+      .btn {
+        background: linear-gradient(135deg, #FF8C00, #E67A00);
+        padding: 10px 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .btn:hover {
+        background: linear-gradient(135deg, #FFA333, #FF8C00);
+        transform: translateY(-2px);
+      }
+      
+      .btn-secondary {
+        background: linear-gradient(135deg, #444, #333);
+      }
+      
+      .btn-secondary:hover {
+        background: linear-gradient(135deg, #555, #444);
+      }
+      
+      .radio-group {
+        display: flex;
+        gap: 15px;
+      }
+      
+      .radio-group label {
+        display: flex;
+        align-items: center;
+        color: #e0e0e0;
+        font-weight: normal;
+      }
+      
+      .radio-group input {
+        margin-right: 5px;
+      }
+      
+      @keyframes modalFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </body>
+</html>

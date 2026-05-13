@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gladiators Gym - Login</title>
+    <script src="main.js" defer type="module"></script>
+    <link rel="stylesheet" href="loginPage.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <script src="database.js"></script>
+    <style>
+      :root {
+        --primary: #FF8C00;
+        --primary-light: #FFA333;
+        --primary-dark: #E67E00;
+        --dark-bg: #121212;
+        --card-bg: #1E1E1E;
+        --text: #FFFFFF;
+        --text-secondary: #B0B0B0;
+        --border: #333333;
+        --success: #4CAF50;
+        --error: #F44336;
+        --warning: #FFC107;
+        --info: #2196F3;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+        background-color: var(--dark-bg);
+        color: var(--text);
+        height: 100%;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .main-content {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+      }
+
+      header {
+        background-color: var(--dark-bg);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .logo i {
+        margin-right: 0.5rem;
+        font-size: 1.8rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .nav-links a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+        padding: 0.5rem 0;
+      }
+
+      .nav-links a:hover, .nav-links a:focus {
+        color: var(--primary);
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #FF8C00;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .main-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 1;
+        padding: 2rem 0;
+      }
+
+      form {
+        background: rgba(40, 40, 40, 0.7);
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(8px);
+        text-align: center;
+        width: 90%;
+        max-width: 400px;
+      }
+
+      h1 {
+        color: #FF8C00;
+        margin-bottom: 1.5rem;
+        font-size: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        background-color: rgba(30, 30, 30, 0.8);
+        border: 1px solid #444;
+        border-radius: 5px;
+        color: #fff;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        box-sizing: border-box;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #FF8C00;
+        box-shadow: 0 0 8px rgba(255, 140, 0, 0.5);
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, #FF8C00, #E67A00);
+        color: white;
+        box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+        margin-bottom: 1rem;
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 140, 0, 0.6);
+        background: linear-gradient(135deg, #FFA333, #FF8C00);
+      }
+
+      .google-button {
+        background: white;
+        color: #444;
+        font-weight: 600;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .google-button:hover {
+        background: #f5f5f5;
+      }
+
+      a {
+        color: #FF8C00;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .error-message {
+        color: #ff3b30;
+        font-size: 0.9rem;
+        height: 16px;
+      }
+      
+      .links-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 1.5rem 0;
+        background-color: rgba(18, 18, 18, 0.95);
+        width: 100%;
+      }
+
+      footer p {
+        color: #888;
+        font-size: 0.9rem;
+      }
+
+      footer a {
+        color: #FF8C00;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="homepage.html" class="logo">
+          <i class="fas fa-dumbbell"></i> Gladiators
+        </a>
+        <div class="nav-links">
+          <a href="homepage.html">Home</a>
+          <a href="schedules.html">Classes</a>
+          <a href="manageMembers.html">Membership</a>
+          <a href="loginPage.html" style="color: #FF8C00;">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="login-container">
+        <h2>Login to Gladiators</h2>
+        <div class="login-form">
+          <div class="input-group">
+            <label for="username">Username / Email</label>
+            <input type="text" id="username" placeholder="Enter your username or email">
+          </div>
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+          </div>
+          <div class="error-message" id="loginError" style="display: none;">
+            Invalid username or password. Please try again.
+          </div>
+          <div class="form-actions">
+            <button type="button" id="loginButton" class="btn primary-btn">Login</button>
+            <button type="button" class="btn google-btn">
+              <i class="fab fa-google"></i> Login with Google
+            </button>
+          </div>
+          <div class="form-links">
+            <a href="#" class="forgot-password">Forgot Password?</a>
+            <span>Don't have an account? <a href="#" class="create-account">Create one</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 <a href="homepage.html">Gladiators Gym</a>. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Check if already logged in
+        const currentUser = localStorage.getItem('currentUser');
+        if (currentUser) {
+          // Redirect to homepage if already logged in
+          window.location.href = 'homepage.html';
+          return;
+        }
+        
+        // Handle login button click
+        const loginButton = document.getElementById('loginButton');
+        loginButton.addEventListener('click', handleLogin);
+        
+        // Handle enter key press in password field
+        const passwordInput = document.getElementById('password');
+        passwordInput.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            handleLogin();
+          }
+        });
+        
+        function handleLogin() {
+          const username = document.getElementById('username').value.trim();
+          const password = document.getElementById('password').value.trim();
+          const errorMessage = document.getElementById('loginError');
+          
+          // Validate input
+          if (!username || !password) {
+            errorMessage.textContent = 'Please enter both username and password.';
+            errorMessage.style.display = 'block';
+            return;
+          }
+          
+          // Try to login
+          const user = GymDB.login(username, password);
+          
+          if (user) {
+            // Store user info in localStorage
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            localStorage.setItem('userRole', user.role);
+            
+            // Redirect to homepage
+            window.location.href = 'homepage.html';
+          } else {
+            // Show error message
+            errorMessage.textContent = 'Invalid username or password. Please try again.';
+            errorMessage.style.display = 'block';
+            
+            // Clear password field
+            document.getElementById('password').value = '';
+          }
+        }
+        
+        // Demo credentials helper (for testing only)
+        document.querySelector('.login-container h2').addEventListener('dblclick', function() {
+          const users = GymDB.getAll(GymDB.collections.users);
+          if (users.length > 0) {
+            const adminUser = users.find(u => u.role === 'Admin') || users[0];
+            document.getElementById('username').value = adminUser.username;
+            document.getElementById('password').value = adminUser.password;
+            console.log('Demo credentials loaded');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
