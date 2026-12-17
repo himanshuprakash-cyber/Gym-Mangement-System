@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trainer Management</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/trainers.css" />
+  <script src="../assets/js/database.js"></script>
+</head>
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="../index.html" class="logo">
+          <i class="fas fa-dumbbell"></i> Gladiators
+        </a>
+        <div class="nav-links">
+          <a href="../index.html">Home</a>
+          <a href="schedules.html">Classes</a>
+          <a href="manage-members.html">Membership</a>
+          <a href="staff.html" class="auth-required admin-only">Staff</a>
+          <a href="trainers.html" class="auth-required">Trainers</a>
+          <a href="equipment.html" class="auth-required">Equipment</a>
+          <a href="attendance.html" class="auth-required">Attendance</a>
+          <a href="database-manager.html" class="auth-required admin-only">Database</a>
+          <a href="login.html" id="loginLink">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="wide-container">
+      <div class="content-card" id="mainContainer">
+        <h1 id="h1">Trainer Management</h1>
+        
+        <div id="trainersListContainer">
+          <!-- Trainers list will be shown here -->
+        </div>
+
+        <button id="showRegistrationFormBtn">Add New Trainer</button>
+
+        <form id="trainersForm" onsubmit="handleFormSubmit(event)" style="display: none;">
+          <h2>Add New Trainer</h2>
+
+          <div class="form-layout">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" placeholder="First Name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Last Name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="Gender">Gender</label>
+              <div>
+                <label style="display: inline-block; margin-right: 15px;">
+                  <input type="radio" id="Male" name="Gender" value="Male" />Male
+                </label>
+                <label style="display: inline-block;">
+                  <input type="radio" id="female" name="Gender" value="Female" />Female
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="specialization">Specialization</label>
+              <select id="specialization" name="specialization" required>
+                <option value="">Select Specialization</option>
+                <option value="Strength Training">Strength Training</option>
+                <option value="Yoga">Yoga</option>
+                <option value="CrossFit">CrossFit</option>
+                <option value="Pilates">Pilates</option>
+                <option value="Cardio Training">Cardio Training</option>
+                <option value="HIIT">HIIT</option>
+                <option value="Weight Loss">Weight Loss</option>
+                <option value="Nutrition">Nutrition</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="experience">Years of Experience</label>
+              <input type="number" id="experience" name="experience" placeholder="Years of Experience" min="0" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="Email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="text" id="phone" name="phone" placeholder="Phone Number" required />
+            </div>
+          </div>
+
+          <button type="button" id="btn2" onclick="handleFormSubmit(event)">Add Trainer</button>
+          <button type="button" id="cancelBtn">Cancel</button>
+        </form>
+
+        <a href="../index.html">
+          <button id="btn1">Back to Home</button>
+        </a>
+      </div>
+    </div>
+    <script src="../assets/js/trainers.js"></script>
+</body>
+</html>

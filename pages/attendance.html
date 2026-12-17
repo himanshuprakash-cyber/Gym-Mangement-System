@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance Tracking - Gladiators Gym</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/attendance.css" />
+  <script src="../assets/js/database.js"></script>
+</head>
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="../index.html" class="logo">
+          <i class="fas fa-dumbbell"></i> Gladiators
+        </a>
+        <div class="nav-links">
+          <a href="../index.html">Home</a>
+          <a href="schedules.html">Classes</a>
+          <a href="manage-members.html">Membership</a>
+          <a href="staff.html" class="auth-required admin-only">Staff</a>
+          <a href="trainers.html" class="auth-required">Trainers</a>
+          <a href="equipment.html" class="auth-required">Equipment</a>
+          <a href="attendance.html" class="auth-required">Attendance</a>
+          <a href="database-manager.html" class="auth-required admin-only">Database</a>
+          <a href="login.html" id="loginLink">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <h1>Attendance Tracking</h1>
+
+      <div class="attendance-container">
+        <div class="check-in-form">
+          <h2>Member Check-In</h2>
+          <form id="attendanceForm">
+            <div class="form-group">
+              <label for="memberName">Member Name / ID</label>
+              <select id="memberName" required>
+                <option value="">Select Member</option>
+                <!-- Populated dynamically with JavaScript -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="checkInDate">Date</label>
+              <input type="date" id="checkInDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="checkInTime">Time</label>
+              <input type="time" id="checkInTime" required />
+            </div>
+
+            <div class="form-group">
+              <label for="purpose">Purpose</label>
+              <select id="purpose" required>
+                <option value="">Select Purpose</option>
+                <option value="General Workout">General Workout</option>
+                <option value="Class">Class Attendance</option>
+                <option value="Personal Training">Personal Training</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <button type="submit" id="checkInBtn">Check In</button>
+          </form>
+        </div>
+
+        <div class="attendance-log">
+          <h2>Attendance Records</h2>
+          <div class="attendance-stats">
+            <p>Today's Check-ins: <span id="todayCount">0</span></p>
+            <p>Total Records: <span id="totalCount">0</span></p>
+          </div>
+          
+          <table class="attendance-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceRecords">
+              <!-- Populated dynamically with JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 <a href="../index.html">Gladiators Gym</a>. All Rights Reserved.</p>
+    </footer>
+    <script src="../assets/js/attendance.js"></script>
+</body>
+</html>

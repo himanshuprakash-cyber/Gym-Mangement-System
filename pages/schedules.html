@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Class Schedules</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/schedules.css" />
+  <script src="../assets/js/database.js"></script>
+</head>
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="../index.html" class="logo">
+          <i class="fas fa-dumbbell"></i> Gladiators
+        </a>
+        <div class="nav-links">
+          <a href="../index.html">Home</a>
+          <a href="schedules.html">Classes</a>
+          <a href="manage-members.html">Membership</a>
+          <a href="staff.html" class="auth-required admin-only">Staff</a>
+          <a href="trainers.html" class="auth-required">Trainers</a>
+          <a href="equipment.html" class="auth-required">Equipment</a>
+          <a href="attendance.html" class="auth-required">Attendance</a>
+          <a href="database-manager.html" class="auth-required admin-only">Database</a>
+          <a href="login.html" id="loginLink">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="Container" id="mainContainer">
+        <h1 id="h1">Class Schedules</h1>
+        
+        <div id="schedulesListContainer">
+          <!-- Schedules list will be shown here -->
+        </div>
+
+        <button id="showRegistrationFormBtn">Create New Class</button>
+
+        <form id="scheduleForm" style="display: none; max-width: 800px; margin: 0 auto;">
+          <h2>Create New Class</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+              <label for="name">Class Name</label>
+              <input type="text" id="name" name="name" placeholder="Enter class name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="startTime">Start Time</label>
+              <input type="time" id="startTime" name="startTime" required />
+            </div>
+
+            <div class="form-group">
+              <label for="endTime">End Time</label>
+              <input type="time" id="endTime" name="endTime" required />
+            </div>
+
+            <div class="form-group">
+              <label for="trainer">Trainer</label>
+              <select id="trainer" name="trainer" required>
+                <option value="">Select a trainer</option>
+                <!-- Trainers will be populated dynamically from database -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="capacity">Capacity</label>
+              <input type="number" id="capacity" name="capacity" min="1" max="100" value="20" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="type">Class Type</label>
+            <select id="type" name="type" required>
+              <option value="">Select a type</option>
+              <option value="Yoga">Yoga</option>
+              <option value="Pilates">Pilates</option>
+              <option value="Cardio">Cardio</option>
+              <option value="Strength">Strength Training</option>
+              <option value="HIIT">HIIT</option>
+              <option value="Zumba">Zumba</option>
+              <option value="Cycling">Cycling</option>
+              <option value="CrossFit">CrossFit</option>
+            </select>
+          </div>
+
+          <div class="schedule-form-actions">
+            <button type="submit" id="create">Create Schedule</button>
+            <button type="button" id="cancelBtn">Cancel</button>
+          </div>
+        </form>
+
+        <a href="../index.html" style="display: block; width: 200px; margin: 20px auto;">
+          <button id="btn1">Back to Home</button>
+        </a>
+      </div>
+    </div>
+    <script src="../assets/js/schedules.js"></script>
+</body>
+</html>

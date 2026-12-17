@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gladiators Gym - Database Manager</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/database-manager.css" />
+  <script src="../assets/js/database.js"></script>
+</head>
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="../index.html" class="logo">
+          <i class="fas fa-dumbbell"></i> Gladiators
+        </a>
+        <div class="nav-links">
+          <a href="../index.html">Home</a>
+          <a href="schedules.html">Classes</a>
+          <a href="manage-members.html">Membership</a>
+          <a href="staff.html" class="auth-required admin-only">Staff</a>
+          <a href="trainers.html" class="auth-required">Trainers</a>
+          <a href="equipment.html" class="auth-required">Equipment</a>
+          <a href="attendance.html" class="auth-required">Attendance</a>
+          <a href="database-manager.html" class="auth-required admin-only">Database</a>
+          <a href="login.html" id="loginLink">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <h1>Database Manager</h1>
+
+      <div id="notification" class="notification"></div>
+
+      <div class="card">
+        <h2>Database Statistics</h2>
+        <div class="stats-container" id="stats-container">
+          <!-- Stats will be dynamically inserted here -->
+        </div>
+        <div class="button-container">
+          <button class="btn-primary" id="refreshBtn">Refresh Statistics</button>
+          <button class="btn-primary" id="exportBtn">Export Database</button>
+          <button class="btn-danger" id="resetBtn">Reset Database</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Data Viewer</h2>
+        <div class="collection-tabs" id="collection-tabs">
+          <!-- Tabs will be dynamically inserted here -->
+        </div>
+        <div class="table-container" id="table-container">
+          <!-- Table will be dynamically inserted here -->
+        </div>
+      </div>
+
+      <div class="card export-container">
+        <h2>Database Export</h2>
+        <textarea id="exportArea" readonly></textarea>
+        <div class="button-container">
+          <button class="btn-primary" id="copyBtn">Copy to Clipboard</button>
+        </div>
+      </div>
+    </div>
+    <script src="../assets/js/database-manager.js"></script>
+</body>
+</html>

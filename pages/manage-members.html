@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Member Info</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/manage-members.css" />
+  <script src="../assets/js/database.js"></script>
+</head>
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="../index.html" class="logo">
+          <i class="fas fa-dumbbell"></i>
+          Gladiators
+        </a>
+        <div class="nav-links">
+          <a href="../index.html">Home</a>
+          <a href="schedules.html">Classes</a>
+          <a href="manage-members.html">Membership</a>
+          <a href="staff.html" class="auth-required admin-only">Staff</a>
+          <a href="trainers.html" class="auth-required">Trainers</a>
+          <a href="equipment.html" class="auth-required">Equipment</a>
+          <a href="attendance.html" class="auth-required">Attendance</a>
+          <a href="database-manager.html" class="auth-required admin-only">Database</a>
+          <a href="login.html" id="loginLink">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="wide-container">
+      <div class="content-card">
+        <h1 id="h1">MANAGE GYM MEMBERS</h1>
+        
+        <div id="memberListContainer">
+          <!-- Member list will be shown here -->
+        </div>
+
+        <button id="showRegistrationFormBtn">REGISTER NEW MEMBER</button>
+
+        <form id="memberForm" style="display: none;">
+          <h2>Add New Member</h2>
+          
+          <div class="form-layout">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" placeholder="First Name" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Last Name" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <div>
+                <label style="display: inline-block; margin-right: 15px;">
+                  <input type="radio" id="male" name="gender" value="Male" />Male
+                </label>
+                <label style="display: inline-block;">
+                  <input type="radio" id="female" name="gender" value="Female" />Female
+                </label>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="Email" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="address">Address</label>
+              <input type="text" id="address" name="address" placeholder="Address" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="text" id="phone" name="phone" placeholder="Phone Number" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="membershipType">Membership Type</label>
+              <select id="membershipType" name="membershipType" required onchange="calculateExpiry()">
+                <option value="">Select Membership</option>
+                <option value="Basic">Basic (₹1,000/month)</option>
+                <option value="Premium">Premium (₹2,000/month)</option>
+                <option value="VIP">VIP (₹3,500/month)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="membershipDuration">Membership Duration</label>
+              <select id="membershipDuration" name="membershipDuration" required onchange="handleDurationChange()">
+                <option value="">Select Duration</option>
+                <option value="1month">1 Month</option>
+                <option value="3months">3 Months</option>
+                <option value="6months">6 Months</option>
+                <option value="1year">1 Year</option>
+                <option value="custom">Custom Date Range</option>
+              </select>
+            </div>
+            
+            <div class="form-group" id="joinDateGroup">
+              <label for="joinDate">Start Date</label>
+              <input type="date" id="joinDate" name="joinDate" required onchange="calculateExpiry()" />
+            </div>
+            
+            <div class="form-group" id="customEndDateGroup" style="display: none;">
+              <label for="customEndDate">End Date</label>
+              <input type="date" id="customEndDate" name="customEndDate" onchange="updatePriceForCustomDuration()" />
+            </div>
+            
+            <div class="form-group">
+              <label for="expiryDate">Membership Expiry</label>
+              <input type="date" id="expiryDate" name="expiryDate" readonly style="background-color: rgba(30, 30, 30, 0.8); border: 1px dashed #555;" />
+            </div>
+            
+            <div class="form-group">
+              <label for="totalAmount">Total Amount</label>
+              <input type="text" id="totalAmount" name="totalAmount" readonly style="background-color: rgba(30, 30, 30, 0.8); border: 1px dashed #555; font-weight: bold; color: #FF8C00;" />
+            </div>
+          </div>
+          
+          <button type="button" id="btn2">Add Member</button>
+          <button type="button" id="cancelBtn">Cancel</button>
+        </form>
+
+        <a href="../index.html">
+          <button id="btn1">Back to Home</button>
+        </a>
+      </div>
+    </div>
+    
+    <!-- Member Details Modal -->
+    <div id="memberDetailsModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Member Details</h2>
+          <span class="close" onclick="closeModal('memberDetailsModal')">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div id="memberDetailsContent">
+            <!-- Member details will be loaded here -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeModal('memberDetailsModal')">Close</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Edit Member Modal -->
+    <div id="editMemberModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Edit Member</h2>
+          <span class="close" onclick="closeModal('editMemberModal')">&times;</span>
+        </div>
+        <div class="modal-body">
+          <form id="editMemberForm">
+            <input type="hidden" id="editMemberId">
+            
+            <div class="form-layout">
+              <div class="form-group">
+                <label for="editFirstName">First Name</label>
+                <input type="text" id="editFirstName" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="editLastName">Last Name</label>
+                <input type="text" id="editLastName" required>
+              </div>
+              
+              <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                  <label><input type="radio" name="editGender" id="editMale" value="Male"> Male</label>
+                  <label><input type="radio" name="editGender" id="editFemale" value="Female"> Female</label>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="editEmail">Email</label>
+                <input type="email" id="editEmail">
+              </div>
+              
+              <div class="form-group">
+                <label for="editAddress">Address</label>
+                <input type="text" id="editAddress">
+              </div>
+              
+              <div class="form-group">
+                <label for="editPhone">Phone Number</label>
+                <input type="tel" id="editPhone">
+              </div>
+              
+              <div class="form-group">
+                <label for="editMembershipType">Membership Type</label>
+                <select id="editMembershipType" required>
+                  <option value="">Select Membership</option>
+                  <option value="Basic">Basic</option>
+                  <option value="Premium">Premium</option>
+                  <option value="VIP">VIP</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="editMembershipDuration">Membership Duration</label>
+                <select id="editMembershipDuration">
+                  <option value="">Select Duration</option>
+                  <option value="1month">1 Month</option>
+                  <option value="3months">3 Months</option>
+                  <option value="6months">6 Months</option>
+                  <option value="1year">1 Year</option>
+                  <option value="custom">Custom Date Range</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="editJoinDate">Start Date</label>
+                <input type="date" id="editJoinDate" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="editExpiryDate">Membership Expiry</label>
+                <input type="date" id="editExpiryDate">
+              </div>
+              
+              <div class="form-group">
+                <label for="editTotalPaid">Total Amount Paid</label>
+                <input type="number" id="editTotalPaid">
+              </div>
+              
+              <div class="form-group">
+                <label for="editStatus">Status</label>
+                <select id="editStatus" required>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="updateMember()">Update</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('editMemberModal')">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <script src="../assets/js/manage-members.js"></script>
+</body>
+</html>

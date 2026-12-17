@@ -27,17 +27,19 @@ auth.languageCode = "en";
 const provider = new GoogleAuthProvider();
 
 const googlelogin = document.getElementById("google-login-btn");
-googlelogin.addEventListener("click", function (event) {
+if (googlelogin) {
+  googlelogin.addEventListener("click", function (event) {
   event.preventDefault(); // Prevent default behavior
 
   signInWithPopup(auth, provider)
     .then((result) => {
       console.log("✅ Google Sign-In Success:", result.user);
       alert("Login Successful! Redirecting...");
-      window.location.href = "homepage.html"; // Redirect on success
+      window.location.href = "../index.html"; // Redirect on success
     })
     .catch((error) => {
       console.error("❌ Google Sign-In Error:", error);
       alert("Error: " + error.message);
     });
-});
+  });
+}

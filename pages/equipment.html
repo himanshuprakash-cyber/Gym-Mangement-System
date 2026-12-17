@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Equipment Management</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/common.css" />
+  <link rel="stylesheet" href="../assets/css/equipment.css" />
+  <script src="../assets/js/database.js"></script>
+</head>
+  <body>
+    <!-- Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="../index.html" class="logo">
+          <i class="fas fa-dumbbell"></i> Gladiators
+        </a>
+        <div class="nav-links">
+          <a href="../index.html">Home</a>
+          <a href="schedules.html">Classes</a>
+          <a href="manage-members.html">Membership</a>
+          <a href="staff.html" class="auth-required admin-only">Staff</a>
+          <a href="trainers.html" class="auth-required">Trainers</a>
+          <a href="equipment.html" class="auth-required">Equipment</a>
+          <a href="attendance.html" class="auth-required">Attendance</a>
+          <a href="database-manager.html" class="auth-required admin-only">Database</a>
+          <a href="login.html" id="loginLink">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="wide-container">
+      <div class="content-card" id="mainContainer">
+        <h1>Equipment Management</h1>
+        
+        <div id="equipmentListContainer">
+          <!-- Equipment list will be shown here -->
+        </div>
+
+        <button id="showRegistrationFormBtn">Add New Equipment</button>
+
+        <form id="equipmentForm" onsubmit="handleFormSubmit(event)" style="display: none;">
+          <h2>Add New Equipment</h2>
+
+          <div class="form-layout">
+            <div class="form-group">
+              <label for="name">Equipment Name</label>
+              <input type="text" id="name" name="name" placeholder="Equipment Name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="type">Equipment Type</label>
+              <select id="type" name="type" required>
+                <option value="">Select Type</option>
+                <option value="Cardio">Cardio</option>
+                <option value="Strength">Strength</option>
+                <option value="Flexibility">Flexibility</option>
+                <option value="Accessory">Accessory</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Quantity</label>
+              <input type="number" id="quantity" name="quantity" placeholder="Quantity" min="1" required />
+            </div>
+
+            <div class="form-group">
+              <label for="price">Price Per Unit (₹)</label>
+              <input type="number" id="price" name="price" placeholder="Price in ₹" min="0" step="0.01" required />
+            </div>
+
+            <div class="form-group">
+              <label for="condition">Condition</label>
+              <select id="condition" name="condition" required>
+                <option value="">Select Condition</option>
+                <option value="New">New</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Poor">Poor</option>
+                <option value="Needs Repair">Needs Repair</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" id="btn2" onclick="handleFormSubmit(event)">Add Equipment</button>
+          <button type="button" id="cancelBtn">Cancel</button>
+        </form>
+
+        <a href="../index.html">
+          <button id="btn1" style="background: linear-gradient(135deg, #444, #333); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);">Back to Home</button>
+        </a>
+      </div>
+    </div>
+    <script src="../assets/js/equipment.js"></script>
+</body>
+</html>
